@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHazira (CHECK-IN) — Smart Attendance &amp; Workforce Platform | Smart Soft Limited</title>
+  <meta name="description" content="SmartHazira / CHECK-IN by Smart Soft Limited — Real-time biometric face, fingerprint, RFID & GPS attendance, shift & roster, payroll, mobile app, and AI-enabled hardware packages.">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="shortcut icon" href="./assets/img/favicon.jpg" type="image/jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="./assets/tailwind.css">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('ssb-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen antialiased selection:bg-[var(--ac)] selection:text-white">
+  <div id="scrollProgress" aria-hidden="true" class="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-[var(--ac)]"></div>
+
+  <!-- Top Bar -->
+  <aside aria-label="Contact details" class="hidden border-b border-[var(--line)] bg-[var(--glass)] text-xs text-[var(--muted)] md:block">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-1.5">
+      <div class="flex items-center gap-6">
+        <a href="tel:+8809647000222" class="hover:text-[var(--txt)]">Hotline: <span class="font-semibold text-[var(--txt)]">096 47 000 222</span></a>
+        <a href="tel:+8801725713675" class="hover:text-[var(--txt)]">+880 1725-713675</a>
+        <a href="mailto:info@check-in.bd" class="hover:text-[var(--txt)]">info@check-in.bd</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Toggle theme" class="theme-toggle chip relative grid h-7 w-7 place-items-center rounded-lg text-[var(--ac)]">
+          <svg class="theme-ico-dark h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-ico-light h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--card)]/95 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      <a href="./index.html" class="flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <img src="./assets/img/logo-mark.png" alt="Smart Soft Limited" class="h-9 w-9 shrink-0 object-contain">
+        <span class="min-w-0 leading-tight">
+          <span class="block truncate text-sm font-extrabold uppercase tracking-wide text-[var(--txt)]">Smart Soft Limited</span>
+          <span class="block truncate text-[10px] font-semibold text-[var(--muted)]">SmartHazira · CHECK-IN</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-4 xl:gap-6 whitespace-nowrap lg:flex">
+        <a href="./index.html" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">← Home</span><span class="bn">← হোম</span></a>
+        <a href="#features" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Features</span><span class="bn">ফিচারসমূহ</span></a>
+        <a href="#sectors" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Industries</span><span class="bn">প্রতিষ্ঠানসমূহ</span></a>
+        <a href="#packages" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Packages</span><span class="bn">প্যাকেজ</span></a>
+        <a href="#reviews" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Reviews</span><span class="bn">মতামত</span></a>
+        <a href="./learnerp.html" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]">LearnER ERP</a>
+        <a href="./index.html#contact" class="inline-flex items-center gap-1.5 rounded-full bg-[var(--ac2)] px-3.5 xl:px-4 py-2 text-[13px] xl:text-sm font-semibold text-white shadow-sm hover:opacity-90">Get Demo</a>
+      </div>
+
+      <div class="flex items-center gap-2 lg:hidden">
+        <a href="./index.html" class="chip rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--txt)]">← Home</a>
+        <button type="button" aria-label="Toggle theme" class="theme-toggle chip relative grid h-8 w-8 place-items-center rounded-lg text-[var(--ac)] md:hidden">
+          <svg class="theme-ico-dark h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-ico-light h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle menu" class="rounded-lg p-2 text-[var(--txt)] border border-[var(--line)]">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-[var(--line)] bg-[var(--card)] px-4 py-4 lg:hidden">
+      <div class="flex flex-col gap-1.5 text-sm font-medium">
+        <a href="./index.html" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">← Smart Soft Home</a>
+        <a href="#features" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Core Capabilities</a>
+        <a href="#sectors" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Mobile App &amp; Industries</a>
+        <a href="#packages" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Packages (From ৳25,000)</a>
+        <a href="#reviews" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Client Reviews</a>
+        <a href="./learnerp.html" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">LearnER Education ERP</a>
+        <a href="./index.html#contact" class="mt-2 inline-flex items-center justify-center rounded-full bg-[var(--ac2)] px-4 py-2.5 font-semibold text-white">Get Free Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO + DASHBOARD PREVIEW -->
+    <section class="hero-backdrop border-b border-[var(--line)] bg-[var(--card)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16">
+        <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-[var(--muted)]">
+          <a href="./index.html" class="hover:text-[var(--ac)]">Home</a>
+          <span>/</span>
+          <a href="./index.html#products" class="hover:text-[var(--ac)]">Products</a>
+          <span>/</span>
+          <span class="font-semibold text-[var(--txt)]">SmartHazira (CHECK-IN)</span>
+        </nav>
+
+        <div class="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white px-4 py-2 shadow-sm">
+                <img src="./assets/img/checkin/logo.png" alt="CHECK-IN Logo" class="h-7 w-auto object-contain">
+                <span class="h-4 w-px bg-slate-200"></span>
+                <span class="text-xs font-bold text-[#0b1f4b]">SmartHazira</span>
+              </div>
+              <span class="eyebrow-pill">
+                <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--grn)] opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--grn)]"></span></span>
+                <span class="en">5,000+ Institutions · 3s Cloud Sync</span>
+                <span class="bn">৫,০০০+ প্রতিষ্ঠান · ৩ সেকেন্ডে সিঙ্ক</span>
+              </span>
+            </div>
+
+            <h1 class="hero-title mt-6 font-extrabold text-[var(--txt)]">
+              <span class="en">Your Organization’s Attendance, <span class="text-gradient-brand">Now Smarter</span></span>
+              <span class="bn">আপনার প্রতিষ্ঠানের হাজিরা, <span class="text-gradient-brand">এখন আরও স্মার্ট</span></span>
+            </h1>
+
+            <p class="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[var(--muted)]">
+              <span class="en">CHECK-IN (SmartHazira) unifies biometric face, fingerprint &amp; GPS attendance with automated shifts, leave, and payroll — monitored live from one cloud dashboard.</span>
+              <span class="bn">CHECK-IN হলো একটি সমন্বিত ডিজিটাল হাজিরা ও কর্মী ব্যবস্থাপনা প্ল্যাটফর্ম যা আপনার প্রতিষ্ঠানের উৎপাদনশীলতা বাড়ায়, খরচ কমায় এবং কর্মী ব্যবস্থাপনাকে করে তোলে স্বয়ংক্রিয়।</span>
+            </p>
+
+            <!-- 4 Quick Hero Highlights -->
+            <div class="mt-6 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3 max-w-lg">
+              <div class="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--glass)] px-3.5 py-2.5 text-xs font-semibold text-[var(--txt)]">
+                <span class="h-2 w-2 rounded-full bg-[var(--ac)]"></span>
+                <span class="en">Face AI &amp; Biometric</span><span class="bn">ফেস AI ও বায়োমেট্রিক</span>
+              </div>
+              <div class="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--glass)] px-3.5 py-2.5 text-xs font-semibold text-[var(--txt)]">
+                <span class="h-2 w-2 rounded-full bg-[var(--grn)]"></span>
+                <span class="en">GPS &amp; Geo-Fencing</span><span class="bn">GPS ও জিও-ফেন্সিং</span>
+              </div>
+              <div class="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--glass)] px-3.5 py-2.5 text-xs font-semibold text-[var(--txt)]">
+                <span class="h-2 w-2 rounded-full bg-[var(--purple)]"></span>
+                <span class="en">Auto Payslip &amp; Shift</span><span class="bn">অটো পে-স্লিপ ও শিফট</span>
+              </div>
+              <div class="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--glass)] px-3.5 py-2.5 text-xs font-semibold text-[var(--txt)]">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                <span class="en">Instant SMS &amp; App Alerts</span><span class="bn">ইনস্ট্যান্ট SMS ও অ্যাপ অ্যালার্ট</span>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#packages" class="inline-flex items-center gap-2 rounded-full bg-[var(--ac2)] px-6 py-3 text-sm font-semibold text-white shadow-md hover:opacity-90 transition">
+                <span class="en">Explore Packages (From ৳25,000)</span><span class="bn">প্যাকেজ দেখুন (৳২৫,০০০ থেকে)</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a href="./index.html#contact" class="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-6 py-3 text-sm font-semibold text-[var(--txt)] hover:border-[var(--ac)] hover:text-[var(--ac)] transition">
+                <span class="en">Book Free Demo</span><span class="bn">ফ্রি ডেমো নিন</span>
+              </a>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--line)] pt-5 text-xs text-[var(--muted)]">
+              <span class="font-semibold text-[var(--txt)]">Hardware Ready:</span>
+              <span>Hikvision</span>
+              <span>·</span>
+              <span>ZKTeco</span>
+              <span>·</span>
+              <span>Suprema</span>
+              <span>·</span>
+              <span>Dahua</span>
+              <span>·</span>
+              <span>Android &amp; iOS App</span>
+            </div>
+          </div>
+
+          <!-- Layered Browser-Framed Live Dashboard Showcase -->
+          <div class="relative min-w-0">
+            <div class="hero-frame">
+              <div class="rounded-[1.42rem] bg-[var(--card)] p-3 sm:p-4">
+                <!-- Window Top Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3 mb-3 px-1">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="flex gap-1.5 shrink-0">
+                      <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                    </span>
+                    <span class="ml-1 sm:ml-2 rounded-md bg-[var(--glass)] px-2 sm:px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted)] truncate">check-in.bd / live-monitor</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--grn)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--grn)] shrink-0">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--grn)]"></span> Live Cloud
+                  </span>
+                </div>
+
+                <!-- Dashboard Screenshot + Floating Live Punch Pill -->
+                <div class="relative overflow-hidden rounded-xl border border-[var(--line)]">
+                  <img src="./assets/img/checkin/dashboard.jpeg" alt="CHECK-IN Dashboard Interface" class="w-full h-auto object-cover">
+                  <div class="hidden sm:flex items-center gap-3 absolute bottom-3 left-3 rounded-xl border border-white/20 bg-[#081636]/90 px-3.5 py-2.5 text-white backdrop-blur-md shadow-lg">
+                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500/20 text-emerald-400">
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <div>
+                      <div class="text-xs font-bold">Face Verified · Branch #04</div>
+                      <div class="text-[10px] text-white/75">Synced to Cloud in 1.2s · Guardian SMS Sent</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3 Clean KPI Cards -->
+                <div class="mt-3.5 grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
+                  <div class="chip rounded-xl p-2 sm:p-3">
+                    <div class="text-base sm:text-xl font-extrabold text-[var(--ac)]">5,000+</div>
+                    <div class="text-[10px] sm:text-[11px] font-medium text-[var(--muted)]">Active Institutions</div>
+                  </div>
+                  <div class="chip rounded-xl p-2 sm:p-3">
+                    <div class="text-base sm:text-xl font-extrabold text-[var(--grn)]">99.9%</div>
+                    <div class="text-[10px] sm:text-[11px] font-medium text-[var(--muted)]">Uptime SLA</div>
+                  </div>
+                  <div class="chip rounded-xl p-2 sm:p-3">
+                    <div class="text-base sm:text-xl font-extrabold text-[var(--txt)]">100%</div>
+                    <div class="text-[10px] sm:text-[11px] font-medium text-[var(--muted)]">Encrypted Cloud</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HARDWARE PARTNERS -->
+    <section class="border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Compatible Biometric Hardware Partners</span>
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 max-w-4xl mx-auto">
+          <div class="chip flex h-14 items-center justify-center rounded-xl bg-white p-3"><img src="./assets/img/checkin/zkteco.png" alt="ZKTeco" class="max-h-full max-w-full object-contain"></div>
+          <div class="chip flex h-14 items-center justify-center rounded-xl bg-white p-3"><img src="./assets/img/checkin/hikvision.png" alt="Hikvision" class="max-h-full max-w-full object-contain"></div>
+          <div class="chip flex h-14 items-center justify-center rounded-xl bg-white p-3"><img src="./assets/img/checkin/realtime.png" alt="Realtime" class="max-h-full max-w-full object-contain"></div>
+          <div class="chip flex h-14 items-center justify-center rounded-xl bg-white p-3"><img src="./assets/img/checkin/timmy.png" alt="Timmy" class="max-h-full max-w-full object-contain"></div>
+          <div class="chip flex h-14 items-center justify-center rounded-xl bg-white p-3"><img src="./assets/img/checkin/suprema.png" alt="Suprema" class="max-h-full max-w-full object-contain"></div>
+          <div class="chip flex h-14 items-center justify-center rounded-xl bg-white p-3"><img src="./assets/img/checkin/dahua.png" alt="Dahua" class="max-h-full max-w-full object-contain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 8 CORE FEATURES + MOBILE APP -->
+    <section id="features" class="border-b border-[var(--line)] bg-[var(--card)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow-pill"><span class="h-1.5 w-1.5 rounded-full bg-[var(--ac)]"></span>Core Capabilities</span>
+          <h2 class="mt-2 text-3xl font-bold text-[var(--txt)]">
+            <span class="en">Everything Needed for Workforce &amp; Campus Attendance</span>
+            <span class="bn">আমাদের মূল ফিচারসমূহ</span>
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--ac)]/10 text-[var(--ac)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Face Recognition Attendance</span><span class="bn">ফেস রিকগনিশন হাজিরা</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Fast, contactless attendance via advanced live face recognition terminals.</span><span class="bn">উন্নত প্রযুক্তির ফেস রিকগনিশনের মাধ্যমে দ্রুত ও নিরাপদ হাজিরা।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--ac)]/10 text-[var(--ac)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 11c0 3.5-1.5 6.5-4 8m8-8c0 2.5-.8 4.8-2 6.5M8 11a4 4 0 0 1 8 0M5 11a7 7 0 0 1 14 0"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Fingerprint &amp; RFID</span><span class="bn">ফিঙ্গারপ্রিন্ট ও RFID হাজিরা</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Reliable fingerprint, RFID smart card &amp; PIN attendance across branches.</span><span class="bn">নিরাপদ ও নির্ভরযোগ্য ফিঙ্গারপ্রিন্ট এবং RFID কার্ড ডিভাইসের মাধ্যমে হাজিরা।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--grn)]/10 text-[var(--grn)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">GPS &amp; Geo-Fencing</span><span class="bn">GPS ও জিও-ফেন্সিং</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Verify attendance at designated locations and track outdoor field staff live.</span><span class="bn">নির্দিষ্ট স্থানে হাজিরা নিশ্চিত এবং আউটডোর স্টাফদের লোকেশন ট্র্যাকিং।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--purple)]/10 text-[var(--purple)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Leave Management</span><span class="bn">ছুটি ব্যবস্থাপনা</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Online leave application, multi-level approval workflow &amp; balance tracking.</span><span class="bn">অনলাইনে ছুটি আবেদন, অনুমোদন এবং ব্যালেন্স ট্র্যাকিং।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--gold)]/10 text-[var(--gold)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Shift &amp; Roster</span><span class="bn">শিফট ও রোস্টার</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Create, assign, and manage flexible shifts and rotating factory rosters.</span><span class="bn">সহজ শিফট তৈরি, বরাদ্দ এবং রোস্টার ব্যবস্থাপনা।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--grn)]/10 text-[var(--grn)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Payslip &amp; Salary</span><span class="bn">পে-স্লিপ ও বেতন</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Automated payslip generation, overtime &amp; late deductions linked to attendance.</span><span class="bn">অটোমেটেড পে-স্লিপ জেনারেট এবং বেতন বিবরণী।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--ac)]/10 text-[var(--ac)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 4 3 5-6"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Reports &amp; Analytics</span><span class="bn">রিপোর্ট ও অ্যানালিটিক্স</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Detailed daily, monthly, shift &amp; anomaly analytics for smart decisions.</span><span class="bn">বিস্তারিত রিপোর্ট ও বিশ্লেষণ দিয়ে সঠিক সিদ্ধান্ত নিন।</span></p>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <span class="icon-box bg-[var(--red)]/10 text-[var(--red)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            <h3 class="mt-3 text-base font-bold text-[var(--txt)]"><span class="en">Push &amp; SMS Alerts</span><span class="bn">নোটিফিকেশন ও SMS</span></h3>
+            <p class="mt-1.5 text-sm text-[var(--muted)]"><span class="en">Instant SMS, email, and mobile app push alerts to parents &amp; HR admins.</span><span class="bn">পুশ নোটিফিকেশন ও এসএমএস অ্যালার্ট।</span></p>
+          </div>
+        </div>
+
+        <!-- Mobile App & Sectors -->
+        <div id="sectors" class="mt-12 grid gap-8 lg:grid-cols-2">
+          <div class="glass-flat rounded-2xl p-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ac)]">Mobile App (Android &amp; iOS)</span>
+            <h3 class="mt-1 text-xl font-bold text-[var(--txt)]"><span class="en">Your Office in Your Pocket</span><span class="bn">আপনার হাতের মুঠোয় অফিস</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]">Available for Google Play and App Store — empowering employees, teachers, and managers on the move.</p>
+            <div class="mt-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 text-xs font-semibold text-[var(--txt)]">
+              <div class="chip rounded-xl px-3.5 py-2.5">Mobile Check-In / Check-Out</div>
+              <div class="chip rounded-xl px-3.5 py-2.5">Online Leave Requests</div>
+              <div class="chip rounded-xl px-3.5 py-2.5">View Digital Payslips</div>
+              <div class="chip rounded-xl px-3.5 py-2.5">Shift &amp; Roster Schedule</div>
+            </div>
+          </div>
+
+          <div class="glass-flat rounded-2xl p-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--grn)]">7 Industry Sectors</span>
+            <h3 class="mt-1 text-xl font-bold text-[var(--txt)]"><span class="en">Suitable for Every Organization</span><span class="bn">সব ধরনের প্রতিষ্ঠানের জন্য উপযুক্ত সমাধান</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]">Tailored attendance policies, shifts, and holiday calendars across industries:</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-[var(--txt)]">
+              <span class="chip rounded-full px-3.5 py-1.5">Corporate Offices</span>
+              <span class="chip rounded-full px-3.5 py-1.5">Government Institutions</span>
+              <span class="chip rounded-full px-3.5 py-1.5">Educational Institutions</span>
+              <span class="chip rounded-full px-3.5 py-1.5">Hospitals &amp; Clinics</span>
+              <span class="chip rounded-full px-3.5 py-1.5">Garments &amp; Factories</span>
+              <span class="chip rounded-full px-3.5 py-1.5">Retail Chains</span>
+              <span class="chip rounded-full px-3.5 py-1.5">Hotels &amp; Restaurants</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HARDWARE + SOFTWARE PACKAGES (from check-in) -->
+    <section id="packages" class="border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ac)]">Turnkey Hardware + Cloud Bundles</span>
+          <h2 class="mt-2 text-3xl font-bold text-[var(--txt)]">
+            <span class="en">Our Affordable Packages</span>
+            <span class="bn">আমাদের সাশ্রয়ী প্যাকেজসমূহ</span>
+          </h2>
+          <p class="mt-2 text-sm text-[var(--muted)]">Includes Hikvision terminal, on-site installation, employee registration, cloud software &amp; 1-year warranty.</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <!-- Package 1 -->
+          <article class="glass flex flex-col rounded-2xl p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--ac)]">Package 01</span>
+            <h3 class="mt-1 text-xl font-bold text-[var(--txt)]">Smart Digital Attendance</h3>
+            <p class="mt-1 text-xs font-medium text-[var(--muted)]">Face + Fingerprint + Card · Hikvision DS-K1T320EFWX-B</p>
+            <div class="mt-4 pb-4 border-b border-[var(--line)]">
+              <span class="text-3xl font-extrabold text-[var(--txt)]">৳ 25,000</span>
+              <span class="block text-xs text-[var(--muted)]">Twenty-five thousand BDT (One-time)</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs text-[var(--txt)]">
+              <li class="flex justify-between gap-2"><span>Device (DS-K1T320EFWX-B)</span><strong class="shrink-0">৳ 15,000</strong></li>
+              <li class="flex justify-between gap-2"><span>Install, Config &amp; Registration</span><strong class="shrink-0">৳ 5,000</strong></li>
+              <li class="flex justify-between gap-2"><span>Cloud Software &amp; Custom Reports</span><strong class="shrink-0">৳ 5,000</strong></li>
+            </ul>
+            <a href="./index.html#contact" class="mt-auto pt-6 block">
+              <span class="block w-full rounded-xl border border-[var(--line)] bg-[var(--glass)] py-2.5 text-center text-sm font-semibold text-[var(--txt)] hover:border-[var(--ac)] hover:text-[var(--ac)] transition">Choose Package 01</span>
+            </a>
+          </article>
+
+          <!-- Package 2 -->
+          <article class="glass flex flex-col rounded-2xl p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--ac)]">Package 02</span>
+            <h3 class="mt-1 text-xl font-bold text-[var(--txt)]">Advanced Face Recognition</h3>
+            <p class="mt-1 text-xs font-medium text-[var(--muted)]">Face + Fingerprint + Card · Hikvision DS-K1T342EFWX</p>
+            <div class="mt-4 pb-4 border-b border-[var(--line)]">
+              <span class="text-3xl font-extrabold text-[var(--txt)]">৳ 33,000</span>
+              <span class="block text-xs text-[var(--muted)]">Thirty-three thousand BDT (One-time)</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs text-[var(--txt)]">
+              <li class="flex justify-between gap-2"><span>Device (DS-K1T342EFWX)</span><strong class="shrink-0">৳ 23,000</strong></li>
+              <li class="flex justify-between gap-2"><span>Install, Config &amp; Registration</span><strong class="shrink-0">৳ 5,000</strong></li>
+              <li class="flex justify-between gap-2"><span>Cloud Software &amp; Custom Reports</span><strong class="shrink-0">৳ 5,000</strong></li>
+            </ul>
+            <a href="./index.html#contact" class="mt-auto pt-6 block">
+              <span class="block w-full rounded-xl border border-[var(--line)] bg-[var(--glass)] py-2.5 text-center text-sm font-semibold text-[var(--txt)] hover:border-[var(--ac)] hover:text-[var(--ac)] transition">Choose Package 02</span>
+            </a>
+          </article>
+
+          <!-- Package 3 (Featured AI) -->
+          <article class="glass flex flex-col rounded-2xl p-6 ring-2 ring-[var(--ac)]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ac)]">Package 03 · Recommended</span>
+              <span class="rounded-full bg-[var(--ac)]/15 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ac)]">AI Integrated</span>
+            </div>
+            <h3 class="mt-1 text-xl font-bold text-[var(--txt)]">Smart AI Integrated Attendance</h3>
+            <p class="mt-1 text-xs font-medium text-[var(--muted)]">AI + Smart Automation + Analytics · Hikvision DS-K1T342EFWX</p>
+            <div class="mt-4 pb-4 border-b border-[var(--line)]">
+              <span class="text-3xl font-extrabold text-[var(--ac)]">৳ 40,000</span>
+              <span class="block text-xs text-[var(--muted)]">Forty thousand BDT (One-time)</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs text-[var(--txt)]">
+              <li class="flex justify-between gap-2"><span>Device (DS-K1T342EFWX)</span><strong class="shrink-0">৳ 20,000</strong></li>
+              <li class="flex justify-between gap-2"><span>Install, Config, Training &amp; Reg.</span><strong class="shrink-0">৳ 8,000</strong></li>
+              <li class="flex justify-between gap-2"><span>Cloud Software, App &amp; AI Suite</span><strong class="shrink-0">৳ 12,000</strong></li>
+            </ul>
+            <div class="mt-4 pt-3 border-t border-[var(--line)] space-y-1.5 text-xs text-[var(--muted)]">
+              <div>• AI Face Recognition (Live Detection) &amp; Anomaly Detection</div>
+              <div>• Smart AI Insights, Pattern Analytics &amp; AI Support Chatbot</div>
+              <div>• SMS/Email/Push Alerts, API Integration &amp; Encrypted Backup</div>
+            </div>
+            <a href="./index.html#contact" class="mt-auto pt-6 block">
+              <span class="block w-full rounded-xl bg-[var(--ac2)] py-2.5 text-center text-sm font-semibold text-white hover:opacity-90 transition">Choose AI Package</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Included in All Packages -->
+        <div class="mt-8 glass-flat rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--grn)] mb-3">Included in All Packages</div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-[var(--txt)]">
+            <span class="chip rounded-full px-3 py-1">1-Year Warranty &amp; Service Support</span>
+            <span class="chip rounded-full px-3 py-1">Free Training &amp; Technical Support</span>
+            <span class="chip rounded-full px-3 py-1">Employee Registration &amp; Profiles</span>
+            <span class="chip rounded-full px-3 py-1">Real-Time Cloud Monitoring</span>
+            <span class="chip rounded-full px-3 py-1">Regular Backups &amp; Software Updates</span>
+            <span class="chip rounded-full px-3 py-1">Leave &amp; Custom Reports</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLIENT TESTIMONIALS -->
+    <section id="reviews" class="border-b border-[var(--line)] bg-[var(--card)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6">
+        <div class="text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ac)]">Client Feedback</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[var(--txt)]">
+            <span class="en">What Our Institutional Clients Say</span>
+            <span class="bn">গ্রাহকদের মতামত</span>
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="glass-flat rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold tracking-widest text-amber-500 mb-3">★★★★★</div>
+              <p class="text-sm leading-relaxed text-[var(--txt)]">“CHECK-IN ব্যবহারের পর আমাদের হাজিরা ও বেতন ব্যবস্থাপনা আরও সহজ ও দ্রুত হয়েছে।”</p>
+            </div>
+            <div class="mt-5 flex items-center gap-3 border-t border-[var(--line)] pt-4">
+              <img src="./assets/img/checkin/review_1.png" alt="Muhammad Asadullah" class="h-11 w-11 rounded-full object-cover border border-[var(--line)]">
+              <div>
+                <div class="text-sm font-bold text-[var(--txt)]">Muhammad Asadullah</div>
+                <div class="text-xs text-[var(--muted)]">Chairman, Insight International Academy</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-flat rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold tracking-widest text-amber-500 mb-3">★★★★★</div>
+              <p class="text-sm leading-relaxed text-[var(--txt)]">“রিয়েল-টাইম রিপোর্ট এবং রিমোট হাজিরা ব্যবস্থা আমাদের কার্যকারিতা অনেক বাড়িয়েছে।”</p>
+            </div>
+            <div class="mt-5 flex items-center gap-3 border-t border-[var(--line)] pt-4">
+              <img src="./assets/img/checkin/review_2.png" alt="MD. SADIKUZZAMAN" class="h-11 w-11 rounded-full object-cover border border-[var(--line)]">
+              <div>
+                <div class="text-sm font-bold text-[var(--txt)]">MD. SADIKUZZAMAN</div>
+                <div class="text-xs text-[var(--muted)]">Principal, Daulatpur College</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-flat rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold tracking-widest text-amber-500 mb-3">★★★★★</div>
+              <p class="text-sm leading-relaxed text-[var(--txt)]">“মোবাইল অ্যাপটি খুব সহজ এবং কার্যকর। আমাদের ফিল্ড স্টাফদের জন্য এটি গেম-চেঞ্জার।”</p>
+            </div>
+            <div class="mt-5 flex items-center gap-3 border-t border-[var(--line)] pt-4">
+              <img src="./assets/img/checkin/review_3.png" alt="Md. Abdul Kabir" class="h-11 w-11 rounded-full object-cover border border-[var(--line)]">
+              <div>
+                <div class="text-sm font-bold text-[var(--txt)]">Md. Abdul Kabir</div>
+                <div class="text-xs text-[var(--muted)]">Director, Bidyaniketan Adarsha School</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="bg-[var(--bg)] border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--txt)]">Start Your Smart Attendance Journey Today</h2>
+        <p class="mt-2 text-sm text-[var(--muted)]">Hotline: 096 47 000 222 · Direct: 01725-713675 · info@check-in.bd</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="https://wa.me/8801725713675" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#16a34a] px-6 py-3 text-sm font-semibold text-white hover:opacity-90">Chat on WhatsApp</a>
+          <a href="./index.html#contact" class="rounded-full bg-[var(--ac2)] px-6 py-3 text-sm font-semibold text-white hover:opacity-90">Book Free Demo</a>
+          <a href="./index.html" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-6 py-3 text-sm font-semibold text-[var(--txt)] hover:border-[var(--ac)]">Back to Smart Soft Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[var(--card)] border-t border-[var(--line)]">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+      <div>
+        <div class="mb-3 flex items-center gap-2.5">
+          <img src="./assets/img/logo-mark.png" alt="Smart Soft Limited" class="h-10 w-10 object-contain">
+          <div>
+            <span class="block font-bold text-[var(--txt)]">Smart Soft Limited</span>
+            <span class="block text-[11px] font-semibold text-[var(--ac)]">CHECK-IN · SmartHazira</span>
+          </div>
+        </div>
+        <p class="max-w-sm text-sm text-[var(--muted)]">
+          Biometric face, fingerprint, RFID &amp; GPS attendance with automated shifts, leave, payroll &amp; Hikvision hardware bundles across Bangladesh.
+        </p>
+        <p class="mt-3 text-xs font-medium text-[var(--muted)]">BASIS Member: AS-25-12-026 (Sl. No. 8074) · SMART IT Field Support</p>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold text-[var(--txt)]">SmartHazira</h2>
+        <ul class="space-y-1 text-sm text-[var(--muted)]">
+          <li><a href="#features" class="inline-block py-0.5 hover:text-[var(--ac)]">Core Capabilities</a></li>
+          <li><a href="#sectors" class="inline-block py-0.5 hover:text-[var(--ac)]">Mobile App &amp; Industries</a></li>
+          <li><a href="#packages" class="inline-block py-0.5 hover:text-[var(--ac)]">Hardware Packages</a></li>
+          <li><a href="#reviews" class="inline-block py-0.5 hover:text-[var(--ac)]">Client Reviews</a></li>
+          <li><a href="./learnerp.html" class="inline-block py-0.5 hover:text-[var(--ac)]">LearnER Education ERP</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold text-[var(--txt)]">Company</h2>
+        <ul class="space-y-1 text-sm text-[var(--muted)]">
+          <li><a href="./index.html" class="inline-block py-0.5 hover:text-[var(--ac)]">Home</a></li>
+          <li><a href="./index.html#about" class="inline-block py-0.5 hover:text-[var(--ac)]">About us</a></li>
+          <li><a href="./index.html#team" class="inline-block py-0.5 hover:text-[var(--ac)]">Leadership Team</a></li>
+          <li><a href="./index.html#partners" class="inline-block py-0.5 hover:text-[var(--ac)]">Partners &amp; SMART IT</a></li>
+          <li><a href="./index.html#products" class="inline-block py-0.5 hover:text-[var(--ac)]">All 17 Software Products</a></li>
+          <li><a href="./index.html#contact" class="inline-block py-0.5 hover:text-[var(--ac)]">Book Demo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold text-[var(--txt)]">Contact</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li><a href="tel:+8809647000222" class="hover:text-[var(--ac)]">Hotline: 096 47 000 222</a></li>
+          <li><a href="tel:+8801725713675" class="hover:text-[var(--ac)]">+880 1725-713675</a></li>
+          <li><a href="mailto:info@check-in.bd" class="hover:text-[var(--ac)]">info@check-in.bd</a></li>
+          <li><a href="https://check-in.bd" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ac)]">check-in.bd</a></li>
+          <li class="pt-1 text-xs leading-relaxed">
+            <strong class="block text-[var(--txt)]">Dhaka HQ</strong>
+            House- 11, Flat- 3A, Level-03, Road-14, Gulshan-1, Dhaka-1212, Bangladesh
+          </li>
+          <li class="text-xs leading-relaxed">
+            <strong class="block text-[var(--txt)]">Meherpur Branch</strong>
+            Puratan Bustand, Meherpur
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[var(--line)] py-4 px-4 text-center text-xs text-[var(--muted)]">
+      © 2026 Smart Soft Limited · CHECK-IN / SmartHazira. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('data-lang', 'en');
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+      const mobileBtn = $('#mobileMenuBtn');
+      const mobileMenu = $('#mobileMenu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const hidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!hidden));
+        });
+        $$('a', mobileMenu).forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      $$('.theme-toggle').forEach((btn) => btn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        try { localStorage.setItem('ssb-theme', next); } catch (_) {}
+      }));
+
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const bar = $('#scrollProgress');
+        if (bar && h > 0) bar.style.width = `${Math.min(100, (window.scrollY / h) * 100)}%`;
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
+

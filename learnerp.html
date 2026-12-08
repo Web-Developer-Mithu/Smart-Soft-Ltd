@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnER Education ERP — Smart Soft Limited</title>
+  <meta name="description" content="LearnER Education ERP by Smart Soft Limited — Complete digital ecosystem for schools, colleges, universities, madrasas & technical institutes. Attendance, online fees, Policy 2026, results, admission, CMS & security.">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="shortcut icon" href="./assets/img/favicon.jpg" type="image/jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="./assets/tailwind.css">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .admit-paper {
+      background: #ffffff;
+      color: #0b1424;
+      border: 2px solid #0b1f4b;
+      position: relative;
+      overflow: hidden;
+    }
+    .admit-paper-inner {
+      border: 1px solid #cbd5e1;
+      margin: 5px;
+      position: relative;
+      background-image: radial-gradient(rgba(11, 31, 75, 0.03) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    @media print {
+      body > *:not(dialog#admitModal) { display: none !important; }
+      dialog#admitModal {
+        position: static !important;
+        width: 100% !important;
+        max-height: none !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .admit-modal-toolbar { display: none !important; }
+    }
+  </style>
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('ssb-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen antialiased selection:bg-[var(--ac)] selection:text-white">
+  <div id="scrollProgress" aria-hidden="true" class="scroll-progress fixed inset-x-0 top-0 z-[60] h-0.5 bg-[var(--ac)]"></div>
+
+  <!-- Top Bar -->
+  <aside aria-label="Contact details" class="hidden border-b border-[var(--line)] bg-[var(--glass)] text-xs text-[var(--muted)] md:block">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-1.5">
+      <div class="flex items-center gap-6">
+        <a href="tel:+8809647000222" class="flex items-center gap-1.5 hover:text-[var(--txt)]">Hotline: <span class="font-semibold text-[var(--txt)]">096 47 000 222</span></a>
+        <a href="tel:+8801725713675" class="hover:text-[var(--txt)]">+880 1725-713675</a>
+        <a href="mailto:info@learnerp.bd" class="hover:text-[var(--txt)]">info@learnerp.bd</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Toggle theme" class="theme-toggle chip relative grid h-7 w-7 place-items-center rounded-lg text-[var(--ac)]">
+          <svg class="theme-ico-dark h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-ico-light h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--card)]/95 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-4">
+        <a href="./index.html" class="flex items-center gap-2.5">
+          <img src="./assets/img/logo-mark.png" alt="Smart Soft Limited" class="h-9 w-9 object-contain">
+          <span class="leading-tight">
+            <span class="block text-sm font-extrabold uppercase tracking-wide text-[var(--txt)]">Smart Soft Limited</span>
+            <span class="block text-[10px] font-semibold text-[var(--muted)]">LearnER Education ERP</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="hidden items-center gap-4 xl:gap-6 whitespace-nowrap lg:flex">
+        <a href="./index.html" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">← Home</span><span class="bn">← হোম</span></a>
+        <a href="#modules" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Modules</span><span class="bn">মডিউল</span></a>
+        <a href="#workflow" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Workflow</span><span class="bn">কর্মপ্রণালী</span></a>
+        <a href="#dashboard" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Live Dashboard</span><span class="bn">ড্যাশবোর্ড</span></a>
+        <a href="#policy2026" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Policy 2026</span><span class="bn">নীতিমালা ২০২৬</span></a>
+        <a href="#payments" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]"><span class="en">Gateways</span><span class="bn">পেমেন্ট</span></a>
+        <a href="./smart-attendance.html" class="text-[13px] xl:text-sm font-medium text-[var(--muted)] hover:text-[var(--ac)]">SmartHazira</a>
+        <a href="https://learnerp.bd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[var(--ac2)] px-3.5 xl:px-4 py-2 text-[13px] xl:text-sm font-semibold text-white shadow-sm hover:opacity-90">SIMS Login</a>
+      </div>
+
+      <div class="flex items-center gap-2 lg:hidden">
+        <a href="./index.html" class="chip rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--txt)]">← Home</a>
+        <button type="button" aria-label="Toggle theme" class="theme-toggle chip relative grid h-8 w-8 place-items-center rounded-lg text-[var(--ac)] md:hidden">
+          <svg class="theme-ico-dark h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-ico-light h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle menu" class="rounded-lg p-2 text-[var(--txt)] border border-[var(--line)]">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-[var(--line)] bg-[var(--card)] px-4 py-4 lg:hidden">
+      <div class="flex flex-col gap-1.5 text-sm font-medium">
+        <a href="./index.html" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">← Smart Soft Home</a>
+        <a href="#modules" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Core Modules</a>
+        <a href="#dashboard" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Live Dashboard</a>
+        <a href="#workflow" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Workflow &amp; Policy 2026</a>
+        <a href="#payments" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">Payment Gateways</a>
+        <a href="./smart-attendance.html" class="rounded-lg px-3 py-2 hover:bg-[var(--glass)]">SmartHazira Attendance</a>
+        <a href="https://learnerp.bd" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center rounded-full bg-[var(--ac2)] px-4 py-2.5 font-semibold text-white">SIMS Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO + REAL-TIME FEE & AUTO-ADMIT SHOWCASE -->
+    <section class="hero-backdrop border-b border-[var(--line)] bg-[var(--card)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16">
+        <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-[var(--muted)]">
+          <a href="./index.html" class="hover:text-[var(--ac)]">Home</a>
+          <span>/</span>
+          <a href="./index.html#products" class="hover:text-[var(--ac)]">Products</a>
+          <span>/</span>
+          <span class="font-semibold text-[var(--txt)]">LearnER Education ERP</span>
+        </nav>
+
+        <div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white px-4 py-2 shadow-sm">
+                <img src="./assets/img/learnerp/logo.png" alt="LearnER Logo" class="h-8 w-auto object-contain">
+                <span class="h-4 w-px bg-slate-200"></span>
+                <span class="text-xs font-bold text-[#0b1f4b]">EIIN Ready · .edu.bd</span>
+              </div>
+              <span class="eyebrow-pill">
+                <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--grn)] opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--grn)]"></span></span>
+                <span class="en">500+ Institutions · Policy 2026</span>
+                <span class="bn">৫০০+ প্রতিষ্ঠান · নীতিমালা ২০২৬</span>
+              </span>
+            </div>
+
+            <h1 class="hero-title mt-6 font-extrabold text-[var(--txt)]">
+              <span class="en">Your Entire Institution on <span class="text-gradient-brand">One Smart Platform</span></span>
+              <span class="bn">এক প্ল্যাটফর্মে আপনার <span class="text-gradient-brand">পুরো শিক্ষা প্রতিষ্ঠান</span></span>
+            </h1>
+
+            <p class="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[var(--muted)]">
+              <span class="en">LearnER Education ERP automates attendance, online fee collection &amp; auto-admit card unlocking, GPA/CGPA results, online admissions, dynamic website CMS, and AI CCTV security — built on PHP Laravel &amp; MySQL.</span>
+              <span class="bn">LearnER Education ERP আপনার প্রতিষ্ঠানের প্রতিদিনের কার্যক্রম ডিজিটাল, সহজ ও দ্রুত করে তোলে। হাজিরা, ফি, রেজাল্ট, এডমিশন, ওয়েবসাইট, সিকিউরিটি এবং যোগাযোগ — সব কিছু এক প্ল্যাটফর্মে।</span>
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="chip rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--txt)]"><span class="en">Easy to Use</span><span class="bn">সহজ</span></span>
+              <span class="chip rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--txt)]"><span class="en">99.99% Reliable</span><span class="bn">নির্ভরযোগ্য</span></span>
+              <span class="chip rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--txt)]"><span class="en">AES-256 Secure</span><span class="bn">নিরাপদ</span></span>
+              <span class="chip rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--txt)]"><span class="en">Time-Saving</span><span class="bn">সময় সাশ্রয়ী</span></span>
+              <span class="chip rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--grn)]">Policy 2026 Compliant</span>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="./index.html#contact" class="inline-flex items-center gap-2 rounded-full bg-[var(--ac2)] px-6 py-3 text-sm font-semibold text-white shadow-md hover:opacity-90 transition">
+                <span class="en">Request Free Demo</span><span class="bn">ডেমো নিন</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <button type="button" id="openAdmitPreview" class="inline-flex items-center gap-2 rounded-full border border-[var(--ac)]/40 bg-[var(--ac)]/10 px-5 py-3 text-sm font-semibold text-[var(--ac)] hover:bg-[var(--ac)] hover:text-white transition">
+                <span class="en">Preview QR Admit Card</span><span class="bn">ডিজিটাল অ্যাডমিট কার্ড দেখুন</span>
+              </button>
+              <a href="https://learnerp.bd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-6 py-3 text-sm font-semibold text-[var(--txt)] hover:border-[var(--ac)] hover:text-[var(--ac)] transition">
+                <span class="en">Live Portal Login</span><span class="bn">সিস্টেমে লগইন</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Framed Real-Time Fee Collection & Auto Admit Card Showcase -->
+          <div class="hero-frame min-w-0">
+            <div class="rounded-[1.42rem] bg-[var(--card)] p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--ac)]">
+                    <span class="en">Fee Collection &amp; Real-Time Automation</span>
+                    <span class="bn">ফি কালেকশন ও রিয়েল-টাইম অটোমেশন</span>
+                  </div>
+                  <div class="text-[11px] text-[var(--muted)]">Student Portal → Gateway → Auto Reconciliation → Admit Card</div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--grn)]/10 px-2.5 py-1 text-[11px] font-bold text-[var(--grn)] shrink-0">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[var(--grn)] animate-pulse"></span> LIVE AUTO
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3 rounded-xl border border-[var(--grn)]/30 bg-[var(--grn)]/10 p-3 text-xs font-medium text-[var(--grn)]">
+                <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--grn)] text-white text-[11px] font-bold">✓</span>
+                <span>Payment Verified! Admit card for <strong>#STD-2026-8942</strong> automatically generated &amp; unlocked.</span>
+              </div>
+
+              <div class="rounded-xl border border-[var(--line)] bg-[var(--glass)] p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--ac2)] text-xs font-extrabold text-white shadow-sm">TH</div>
+                    <div>
+                      <div class="text-sm font-bold text-[var(--txt)]">তাহমিদ হাসান (Tahmid Hasan)</div>
+                      <div class="text-xs text-[var(--muted)]">ID: #STD-2026-8942 · Class 10 (A) · Roll: 01</div>
+                    </div>
+                  </div>
+                  <span class="rounded-full bg-[var(--grn)]/15 px-2.5 py-0.5 text-[11px] font-bold text-[var(--grn)] shrink-0">Paid · bKash</span>
+                </div>
+                <div class="mt-3 divide-y divide-[var(--line)] text-xs">
+                  <div class="flex justify-between gap-2 py-1.5"><span class="text-[var(--muted)]">Tuition Fee (Aug 2026)</span><span class="font-semibold shrink-0">৳ 4,500</span></div>
+                  <div class="flex justify-between gap-2 py-1.5"><span class="text-[var(--muted)]">Semester Exam Fee</span><span class="font-semibold shrink-0">৳ 3,000</span></div>
+                  <div class="flex justify-between gap-2 py-1.5"><span class="text-[var(--muted)]">Digital Lab &amp; ICT Fee</span><span class="font-semibold shrink-0">৳ 2,000</span></div>
+                  <div class="flex flex-wrap justify-between gap-2 pt-2 text-sm font-bold text-[var(--ac)]"><span>Total Collection (TrxID: BK94821045)</span><span class="shrink-0">৳ 9,500</span></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+                <div class="chip rounded-lg p-2">
+                  <div class="font-bold text-[var(--txt)]">1. Portal</div>
+                  <div class="text-[var(--muted)]">02:34:45</div>
+                </div>
+                <div class="chip rounded-lg p-2">
+                  <div class="font-bold text-[var(--txt)]">2. Gateway</div>
+                  <div class="text-[var(--muted)]">02:35:01</div>
+                </div>
+                <div class="chip rounded-lg p-2">
+                  <div class="font-bold text-[var(--txt)]">3. Ledger</div>
+                  <div class="text-[var(--muted)]">99.9% Auto</div>
+                </div>
+                <button type="button" id="openAdmitFromHero" class="chip rounded-lg p-2 border-[var(--grn)]/50 bg-[var(--grn)]/10 hover:bg-[var(--grn)]/20 transition text-center">
+                  <div class="font-bold text-[var(--grn)]">4. Admit Card</div>
+                  <div class="text-[10px] font-bold text-[var(--ac)] underline">View Card →</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE VERIFIED EDUCATIONAL INSTITUTIONS DIRECTORY -->
+    <section id="institutions" class="border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:py-16">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow-pill">
+            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--grn)] opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--grn)]"></span></span>
+            34 Live Portals Verified · Bangladesh
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-[var(--txt)]">
+            <span class="en">Live Educational Institutions &amp; Web Portals</span>
+            <span class="bn">লাইভ শিক্ষাপ্রতিষ্ঠান ও ওয়েবসাইট ডিরেক্টরি</span>
+          </h2>
+          <p class="mt-2 text-sm text-[var(--muted)]">
+            Click any institution domain below to visit its live official website directly.
+          </p>
+        </div>
+
+        <!-- Filter Pills + Live Search -->
+        <div class="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Filter live institutions">
+            <button type="button" data-inst-filter="all" aria-pressed="true" class="rounded-full bg-[var(--ac2)] px-4 py-1.5 text-xs font-semibold text-white transition">All Live (34)</button>
+            <button type="button" data-inst-filter="learner" aria-pressed="false" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--ac)] hover:text-[var(--txt)] transition">LearnER Powered (21)</button>
+            <button type="button" data-inst-filter="govt" aria-pressed="false" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--ac)] hover:text-[var(--txt)] transition">Govt. Institutions</button>
+            <button type="button" data-inst-filter="college" aria-pressed="false" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--ac)] hover:text-[var(--txt)] transition">Colleges</button>
+            <button type="button" data-inst-filter="school" aria-pressed="false" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--ac)] hover:text-[var(--txt)] transition">Schools</button>
+            <button type="button" data-inst-filter="madrasa" aria-pressed="false" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--ac)] hover:text-[var(--txt)] transition">Madrasas</button>
+          </div>
+          <div class="w-full sm:w-64">
+            <input id="instSearch" type="search" placeholder="Search school or domain..." class="w-full rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-2 text-xs text-[var(--txt)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--ac)] focus:ring-2 focus:ring-[var(--ac)]/20">
+          </div>
+        </div>
+
+        <div id="institutionsGrid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="institutionsEmpty" class="hidden mt-8 text-center text-sm text-[var(--muted)]">No matching live institution found.</p>
+      </div>
+    </section>
+
+    <!-- 3. 6 CORE INTEGRATED MODULES -->
+    <section id="modules" class="border-b border-[var(--line)] bg-[var(--card)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ac)]">Integrate · Automate · Empower</span>
+          <h2 class="mt-2 text-3xl font-bold text-[var(--txt)]">
+            <span class="en">6 Core Departments Connected in Real Time</span>
+            <span class="bn">প্রতিটি বিভাগের আলাদা মডিউল, অথচ সব এক প্ল্যাটফর্মে সংযুক্ত</span>
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="glass rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-box bg-[var(--ac)]/10 text-[var(--ac)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg></span>
+              <span class="rounded-full bg-[var(--ac)]/10 px-3 py-1 text-xs font-bold text-[var(--ac)]">Attendance System</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--txt)]"><span class="en">Live Facial &amp; Biometric Attendance</span><span class="bn">লাইভ ফেসিয়াল ও রিয়েল-টাইম হাজিরা</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]"><span class="en">Face, Fingerprint, RFID, AI CCTV &amp; Geo-Fence attendance with instant guardian SMS alerts.</span><span class="bn">Face, Fingerprint, RFID, AI CCTV, Geo-Fence সহ স্বয়ংক্রিয় হাজিরা ও ইনস্ট্যান্ট SMS।</span></p>
+            <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-3 text-xs text-[var(--txt)]">
+              <strong>09:00 AM Live Event:</strong> Tahmid (#8942) Face Scan → Instant SMS: <em>"সন্তান প্রতিষ্ঠানে প্রবেশ করেছে।"</em>
+            </div>
+          </article>
+
+          <article class="glass rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-box bg-[var(--grn)]/10 text-[var(--grn)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+              <span class="rounded-full bg-[var(--grn)]/10 px-3 py-1 text-xs font-bold text-[var(--grn)]">Fees &amp; Payment</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--txt)]"><span class="en">Auto Payment &amp; Admit Card Unlock</span><span class="bn">অটো পেমেন্ট ও ইনস্ট্যান্ট এডমিট কার্ড</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]"><span class="en">bKash, Nagad &amp; Sonali Payment Gateway (SPG) with auto reconciliation, digital receipts &amp; instant admit card generation.</span><span class="bn">bKash/Nagad/SPG গেটওয়ে, অটো রিকনসিলিয়েশন, ডিজিটাল রিসিট ও স্বয়ংক্রিয় এডমিট কার্ড আনলক।</span></p>
+            <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-3 text-xs text-[var(--txt)]">
+              <strong>02:35 PM Live Event:</strong> ৳4,500 bKash paid → Ledger Updated → Admit Card ready to download!
+            </div>
+          </article>
+
+          <article class="glass rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-box bg-[var(--purple)]/10 text-[var(--purple)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/></svg></span>
+              <span class="rounded-full bg-[var(--purple)]/10 px-3 py-1 text-xs font-bold text-[var(--purple)]">Result Management</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--txt)]"><span class="en">Auto Grading &amp; GPA/CGPA Processing</span><span class="bn">অটো গ্রেডিং ও ইনস্ট্যান্ট GPA প্রসেসিং</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]"><span class="en">Automated GPA/CGPA calculation upon marks entry, tabulation sheets, CQ/MCQ question bank &amp; digital marksheets.</span><span class="bn">মার্ক এন্ট্রি মাত্রেই অটোমেটেড GPA/CGPA হিসাব, ট্যাবুলেশন শিট ও স্বয়ংক্রিয় ডিজিটাল মার্কশিট।</span></p>
+            <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-3 text-xs text-[var(--txt)]">
+              <strong>10:15 AM Live Event:</strong> Teacher marks submitted → Auto GPA 5.00 (A+) &amp; Digital Marksheet Ready!
+            </div>
+          </article>
+
+          <article class="glass rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-box bg-[var(--gold)]/10 text-[var(--gold)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+              <span class="rounded-full bg-[var(--gold)]/10 px-3 py-1 text-xs font-bold text-[var(--gold)]">Admission Management</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--txt)]"><span class="en">Online Admission &amp; Seat Allocation</span><span class="bn">অনলাইন আবেদন ও রিয়েল-টাইম আসন বরাদ্দ</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]"><span class="en">Smart online admission forms, automated fee verification, seat allotment &amp; waiting list notifications.</span><span class="bn">স্মার্ট অনলাইন ফরম, সিট অ্যালটমেন্ট, অটোমেটিক ফি ভেরিফিকেশন ও ওয়েটিং লিস্ট নোটিফিকেশন।</span></p>
+            <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-3 text-xs text-[var(--txt)]">
+              <strong>11:30 AM Live Event:</strong> Online form + fee submitted → Seat #185 Confirmed in Student Portal!
+            </div>
+          </article>
+
+          <article class="glass rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-box bg-[#0088b8]/10 text-[#0088b8]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span class="rounded-full bg-[#0088b8]/10 px-3 py-1 text-xs font-bold text-[#0088b8]">Dynamic Website CMS</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--txt)]"><span class="en">Dynamic CMS &amp; Auto Notice Sync</span><span class="bn">ডায়নামিক CMS ও অটো নোটিশ সিঙ্ক</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]"><span class="en">Real-time .edu.bd institution website connected to ERP data — instant notice board, results &amp; photo gallery sync.</span><span class="bn">ERP ডাটার সাথে রিয়েল-টাইম কানেক্টেড ডায়নামিক ওয়েবসাইট, নোটিশ বোর্ড ও অনলাইন গ্যালারি।</span></p>
+            <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-3 text-xs text-[var(--txt)]">
+              <strong>12:00 PM Live Event:</strong> Exam notice published in Admin → Live on Website &amp; All Portals!
+            </div>
+          </article>
+
+          <article class="glass rounded-2xl p-6">
+            <div class="flex items-center gap-3">
+              <span class="icon-box bg-[var(--red)]/10 text-[var(--red)]"><svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="rounded-full bg-[var(--red)]/10 px-3 py-1 text-xs font-bold text-[var(--red)]">Security System</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--txt)]"><span class="en">AI CCTV Scan &amp; Smart Access Control</span><span class="bn">AI CCTV স্ক্যান ও স্মার্ট অ্যাকসেস কন্ট্রোল</span></h3>
+            <p class="mt-2 text-sm text-[var(--muted)]"><span class="en">AI camera monitoring, automated gate pass, visitor tracking, and instant emergency alerts.</span><span class="bn">AI ক্যামেরা মনিটরিং, অটোমেটিক গেইট পাস, ভিজিটর ট্র্যাকিং ও অনলাইন ইমার্জেন্সি অ্যালার্ট।</span></p>
+            <div class="mt-4 rounded-xl border border-[var(--line)] bg-[var(--glass)] p-3 text-xs text-[var(--txt)]">
+              <strong>08:45 AM Live Event:</strong> Gate-01 Face &amp; Gate Pass Verified → Smart Barricade Unlocked!
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE LIVE DASHBOARD & ROLE ACCESS MATRIX -->
+    <section id="dashboard" class="border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ac)]">Live Dashboard &amp; Role-Based Access</span>
+            <h2 class="mt-1 text-3xl font-bold text-[var(--txt)]">
+              <span class="en">Smart Dashboard for Every Role</span>
+              <span class="bn">স্মার্ট ড্যাশবোর্ড ও রোল-ভিত্তিক অ্যাক্সেস কন্ট্রোল</span>
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Select ERP Role">
+            <button type="button" data-role-tab="principal" class="rounded-full bg-[var(--ac2)] px-4 py-1.5 text-xs font-semibold text-white">Super Admin / Principal</button>
+            <button type="button" data-role-tab="teacher" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold text-[var(--txt)]">Teacher Panel</button>
+            <button type="button" data-role-tab="student" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold text-[var(--txt)]">Student Portal</button>
+            <button type="button" data-role-tab="accounts" class="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold text-[var(--txt)]">Accounts &amp; Finance</button>
+          </div>
+        </div>
+
+        <div id="roleDashboardView" class="mt-8 glass-flat rounded-2xl p-6 sm:p-8"></div>
+      </div>
+    </section>
+
+    <!-- 5. 5-STEP WORKFLOW & POLICY 2026 COMPLIANCE -->
+    <section id="workflow" class="border-b border-[var(--line)] bg-[var(--card)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 space-y-14">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ac)]">How LearnER Works</span>
+          <h2 class="mt-1 text-3xl font-bold text-[var(--txt)]">
+            <span class="en">5-Step Automated Workflow</span>
+            <span class="bn">৫ ধাপে স্বয়ংক্রিয় কর্মপ্রণালী</span>
+          </h2>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="glass-flat rounded-2xl p-5">
+              <span class="text-xs font-bold text-[var(--ac)]">01 · Ingest</span>
+              <h3 class="mt-1 text-base font-bold text-[var(--txt)]">Live Data Ingest</h3>
+              <p class="mt-1.5 text-xs text-[var(--muted)]">Face Scanner (0.3s), bKash/SPG payment trigger &amp; AI CCTV visitor scan.</p>
+            </div>
+            <div class="glass-flat rounded-2xl p-5">
+              <span class="text-xs font-bold text-[var(--purple)]">02 · Process</span>
+              <h3 class="mt-1 text-base font-bold text-[var(--txt)]">Auto AI Processing</h3>
+              <p class="mt-1.5 text-xs text-[var(--muted)]">Payment verification, auto GPA 5.00 calculation &amp; due fee reminder flagging.</p>
+            </div>
+            <div class="glass-flat rounded-2xl p-5">
+              <span class="text-xs font-bold text-[var(--grn)]">03 · Backup</span>
+              <h3 class="mt-1 text-base font-bold text-[var(--txt)]">AES-256 Cloud Backup</h3>
+              <p class="mt-1.5 text-xs text-[var(--muted)]">End-to-end encrypted storage, 99.99% uptime &amp; full traceable audit logs.</p>
+            </div>
+            <div class="glass-flat rounded-2xl p-5">
+              <span class="text-xs font-bold text-[var(--gold)]">04 · Generate</span>
+              <h3 class="mt-1 text-base font-bold text-[var(--txt)]">Auto-Generated Docs</h3>
+              <p class="mt-1.5 text-xs text-[var(--muted)]">QR-verified Admit Cards, Digital Marksheets &amp; instant portal receipts.</p>
+            </div>
+            <div class="glass-flat rounded-2xl p-5">
+              <span class="text-xs font-bold text-[var(--red)]">05 · Notify</span>
+              <h3 class="mt-1 text-base font-bold text-[var(--txt)]">Multi-Channel Alerts</h3>
+              <p class="mt-1.5 text-xs text-[var(--muted)]">Guardian SMS, student email &amp; admin app push notifications in real time.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GoB Policy 2026 & University Features -->
+        <div id="policy2026" class="grid gap-8 lg:grid-cols-2">
+          <div class="glass-flat rounded-2xl p-6 border-l-4 border-l-[var(--grn)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-[var(--grn)]/10 px-3 py-1 text-xs font-bold text-[var(--grn)]">Compliant — GoB Financial Transparency Policy 2026</span>
+              <span class="text-xs text-[var(--muted)]">MoE, SHED · 09 Feb 2026</span>
+            </div>
+            <h3 class="mt-3 text-xl font-bold text-[var(--txt)]">Complete Financial &amp; Audit Compliance</h3>
+            <ul class="mt-4 grid gap-2.5 sm:grid-cols-2 text-sm text-[var(--txt)]">
+              <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--grn)] shrink-0"></span><span><strong>Sonali Payment Gateway (SPG)</strong> — online fee collection (Section 5-ক)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--grn)] shrink-0"></span><span><strong>Income/Expenditure</strong> + Bank Reconciliation (Section 6)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--grn)] shrink-0"></span><span><strong>Digital Voucher</strong> + e-Cash Book (Section 6-ঙ)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--grn)] shrink-0"></span><span><strong>Imprest Fund Management</strong> (Section 6-গ)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--grn)] shrink-0"></span><span><strong>Annual Budget</strong> — Annexure ক &amp; খ</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--grn)] shrink-0"></span><span><strong>Sub-committee Reports</strong> (Section 12)</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-flat rounded-2xl p-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ac)]">All Institution Types &amp; University Modules</span>
+            <h3 class="mt-2 text-xl font-bold text-[var(--txt)]">Built for Schools, Colleges, Universities &amp; Madrasas</h3>
+            <p class="mt-2 text-sm text-[var(--muted)]">Includes dedicated university capabilities alongside school/college academic management, library &amp; hostel:</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-[var(--txt)]">
+              <span class="chip rounded-full px-3 py-1">Course Registration</span>
+              <span class="chip rounded-full px-3 py-1">Credit Management</span>
+              <span class="chip rounded-full px-3 py-1">GPA / CGPA Calculation</span>
+              <span class="chip rounded-full px-3 py-1">Official Transcript</span>
+              <span class="chip rounded-full px-3 py-1">Multi-Campus Support</span>
+              <span class="chip rounded-full px-3 py-1">Department Management</span>
+              <span class="chip rounded-full px-3 py-1">Library Register</span>
+              <span class="chip rounded-full px-3 py-1">Hostel Room Allocation</span>
+              <span class="chip rounded-full px-3 py-1">QR Admit Card</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PAYMENT GATEWAYS & BANKS -->
+    <section id="payments" class="border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ac)]">Integrated Payment Channels</span>
+        <h2 class="mt-1 text-2xl font-bold text-[var(--txt)]">
+          <span class="en">Easy &amp; Secure Online Fee Collection via MFS, Cards &amp; Banks</span>
+          <span class="bn">সহজ ও নিরাপদ পেমেন্ট — MFS, কার্ড ও ব্যাংক গেটওয়ে</span>
+        </h2>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/spg.png" alt="Sonali Payment Gateway" class="max-h-8 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/partner-paystation.png" alt="PayStation" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/bKash-Logo.png" alt="bKash" class="max-h-8 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/nagad-official.png" alt="Nagad" class="max-h-8 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/rocket.png" alt="Rocket" class="max-h-8 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/upay-official.png" alt="Upay" class="max-h-8 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/tap.jfif" alt="Tap" class="max-h-8 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/visa.svg" alt="VISA" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/mastercard.svg" alt="Mastercard" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/amex.svg" alt="Amex" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/bracbank-official.svg" alt="BRAC Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/dbbl-official.png" alt="Dutch-Bangla Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/citytouch.svg" alt="Citytouch" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/bankasia.svg" alt="Bank Asia" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/islamibank-official.png" alt="Islami Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/abbank.svg" alt="AB Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/nationalbank.svg" alt="National Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/ificbank.svg" alt="IFIC Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/mtb-official.png" alt="Mutual Trust Bank" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/okwallet.svg" alt="OK Wallet" class="max-h-7 w-auto object-contain"></div>
+          <div class="chip flex h-12 items-center rounded-xl bg-white px-4 py-2"><img src="./assets/img/learnerp/ipay-official.png" alt="iPay" class="max-h-7 w-auto object-contain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA BANNER -->
+    <section class="bg-[var(--card)] border-b border-[var(--line)]">
+      <div class="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--txt)]">
+          <span class="en">Make Your Institution Smart Today</span>
+          <span class="bn">আপনার প্রতিষ্ঠানকে আজই স্মার্ট করুন</span>
+        </h2>
+        <p class="mt-2 text-sm text-[var(--muted)]">24/7 Support · Hotline: 096 47 000 222 · Direct: 01725-713675 · info@learnerp.bd</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="https://wa.me/8801725713675" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#16a34a] px-6 py-3 text-sm font-semibold text-white hover:opacity-90">Chat on WhatsApp</a>
+          <a href="./index.html#contact" class="rounded-full bg-[var(--ac2)] px-6 py-3 text-sm font-semibold text-white hover:opacity-90">Book Live Demo</a>
+          <a href="./index.html" class="rounded-full border border-[var(--line)] bg-[var(--glass)] px-6 py-3 text-sm font-semibold text-[var(--txt)] hover:border-[var(--ac)]">Back to Smart Soft Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[var(--bg)] border-t border-[var(--line)]">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
+      <div>
+        <div class="mb-3 flex items-center gap-2.5">
+          <img src="./assets/img/logo-mark.png" alt="Smart Soft Limited" class="h-10 w-10 object-contain">
+          <div>
+            <span class="block font-bold text-[var(--txt)]">Smart Soft Limited</span>
+            <span class="block text-[11px] font-semibold text-[var(--ac)]">LearnER Education ERP</span>
+          </div>
+        </div>
+        <p class="max-w-sm text-sm text-[var(--muted)]">
+          Complete education ERP for schools, colleges, universities, madrasas &amp; technical institutes — admissions, attendance, online fees, Policy 2026 &amp; results.
+        </p>
+        <p class="mt-3 text-xs font-medium text-[var(--muted)]">BASIS Member: AS-25-12-026 · Sonali Bank SPG &amp; PayStation Partner</p>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold text-[var(--txt)]">LearnER ERP</h2>
+        <ul class="space-y-1 text-sm text-[var(--muted)]">
+          <li><a href="#modules" class="inline-block py-0.5 hover:text-[var(--ac)]">Core Modules</a></li>
+          <li><a href="#dashboard" class="inline-block py-0.5 hover:text-[var(--ac)]">Live Role Dashboard</a></li>
+          <li><a href="#workflow" class="inline-block py-0.5 hover:text-[var(--ac)]">5-Step Workflow</a></li>
+          <li><a href="#policy2026" class="inline-block py-0.5 hover:text-[var(--ac)]">Policy 2026 Compliance</a></li>
+          <li><a href="#payments" class="inline-block py-0.5 hover:text-[var(--ac)]">Payment Gateways</a></li>
+          <li><a href="./smart-attendance.html" class="inline-block py-0.5 hover:text-[var(--ac)]">SmartHazira (CHECK-IN)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold text-[var(--txt)]">Company</h2>
+        <ul class="space-y-1 text-sm text-[var(--muted)]">
+          <li><a href="./index.html" class="inline-block py-0.5 hover:text-[var(--ac)]">Home</a></li>
+          <li><a href="./index.html#about" class="inline-block py-0.5 hover:text-[var(--ac)]">About us</a></li>
+          <li><a href="./index.html#team" class="inline-block py-0.5 hover:text-[var(--ac)]">Leadership Team</a></li>
+          <li><a href="./index.html#partners" class="inline-block py-0.5 hover:text-[var(--ac)]">Partners &amp; SMART IT</a></li>
+          <li><a href="./index.html#products" class="inline-block py-0.5 hover:text-[var(--ac)]">All 17 Software Products</a></li>
+          <li><a href="./index.html#contact" class="inline-block py-0.5 hover:text-[var(--ac)]">Book Demo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold text-[var(--txt)]">Contact</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li><a href="tel:+8809647000222" class="hover:text-[var(--ac)]">Hotline: 096 47 000 222</a></li>
+          <li><a href="tel:+8801725713675" class="hover:text-[var(--ac)]">+880 1725-713675</a></li>
+          <li><a href="mailto:info@learnerp.bd" class="hover:text-[var(--ac)]">info@learnerp.bd</a></li>
+          <li><a href="https://learnerp.bd" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ac)]">learnerp.bd</a></li>
+          <li class="pt-1 text-xs leading-relaxed">
+            <strong class="block text-[var(--txt)]">Dhaka HQ</strong>
+            House- 11, Flat- 3A, Level-03, Road-14, Gulshan-1, Dhaka-1212, Bangladesh
+          </li>
+          <li class="text-xs leading-relaxed">
+            <strong class="block text-[var(--txt)]">Meherpur Branch</strong>
+            Puratan Bustand, Meherpur
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[var(--line)] py-4 px-4 text-center text-xs text-[var(--muted)]">
+      © 2026 Smart Soft Limited · LearnER Education ERP (<a href="https://learnerp.bd" target="_blank" rel="noopener noreferrer" class="text-[var(--ac)] hover:underline">learnerp.bd</a>). All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Official Digital Admit Card Modal -->
+  <dialog id="admitModal" class="exec-dialog" aria-label="Sample Digital Admit Card">
+    <div class="bg-[var(--card)] text-[var(--txt)]">
+      <!-- Toolbar (Print / Close) -->
+      <div class="admit-modal-toolbar flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--glass)] px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--grn)]/15 px-3 py-1 text-xs font-bold text-[var(--grn)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--grn)]"></span>
+            Auto-Issued · QR &amp; Payment Verified
+          </span>
+          <span class="hidden sm:inline text-xs text-[var(--muted)]">SL: LRN-2026-8942-ADM</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="printAdmitBtn" class="inline-flex items-center gap-1.5 rounded-full bg-[var(--ac2)] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 transition">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Print Admit Card
+          </button>
+          <button type="button" id="closeAdmitModal" aria-label="Close" class="chip grid h-8 w-8 place-items-center rounded-full text-[var(--txt)] hover:border-[var(--ac)]">✕</button>
+        </div>
+      </div>
+
+      <!-- Authentic Institutional Printable Admit Card Sheet -->
+      <div class="p-3 sm:p-6">
+        <div class="admit-paper rounded-xl shadow-sm">
+          <div class="admit-paper-inner rounded-lg p-4 sm:p-6">
+            <!-- Watermark Emblem -->
+            <div class="pointer-events-none absolute inset-0 grid place-items-center opacity-[0.04]" aria-hidden="true">
+              <img src="./assets/img/learnerp/logo.png" alt="" class="w-64 object-contain">
+            </div>
+
+            <!-- Institutional Header Banner -->
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-[#0b1f4b] pb-4">
+              <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <!-- Crest Emblem SVG -->
+                <div class="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[#0b1f4b]/20 bg-[#f8fafc] p-2 shadow-inner">
+                  <svg viewBox="0 0 64 64" class="h-full w-full text-[#0b1f4b]" fill="none" aria-hidden="true">
+                    <path d="M32 6L52 14v16c0 14-8.5 23.5-20 28C20.5 53.5 12 44 12 30V14L32 6z" fill="#0b1f4b" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M22 25h20v12c0 5-4.5 9-10 11-5.5-2-10-6-10-11V25z" stroke="#0055c8" stroke-width="2"/>
+                    <path d="M26 30h12M32 27v11" stroke="#0b1f4b" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0055c8]">Board &amp; Institutional ERP Record · EIIN: 108245</div>
+                  <h3 class="mt-0.5 text-lg sm:text-2xl font-extrabold text-[#0b1f4b]">বনানী মডেল স্কুল অ্যান্ড কলেজ, ঢাকা</h3>
+                  <p class="text-xs font-medium text-slate-600">অর্ধ-বার্ষিক পরীক্ষা ২০২৬ · Half-Yearly Examination 2026</p>
+                  <div class="mt-2 inline-flex items-center gap-2 rounded-md bg-[#0b1f4b] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
+                    প্রবেশপত্র · ADMIT CARD
+                  </div>
+                </div>
+              </div>
+
+              <!-- Student Attested Photo Portrait Frame -->
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="w-24 rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-center shadow-sm">
+                  <div class="aspect-[4/4.5] w-full overflow-hidden rounded bg-gradient-to-b from-sky-100 to-slate-200 grid place-items-end justify-center pt-2">
+                    <svg viewBox="0 0 80 90" class="h-full w-full" aria-hidden="true">
+                      <circle cx="40" cy="30" r="15" fill="#1e3a5f"/>
+                      <path d="M16 86c2-17 11-26 24-26s22 9 24 26H16z" fill="#0b1f4b"/>
+                      <path d="M32 60l8 10 8-10" fill="#ffffff"/>
+                    </svg>
+                  </div>
+                  <div class="mt-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">STD-2026-8942</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Candidate Details Matrix -->
+            <div class="relative z-10 mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
+              <div><span class="text-slate-500">শিক্ষার্থীর নাম (Name):</span> <strong class="block text-sm text-[#0b1f4b]">তাহমিদ হাসান (Tahmid Hasan)</strong></div>
+              <div><span class="text-slate-500">পিতার নাম (Father):</span> <strong class="block text-sm text-slate-800">মোঃ কামরুল হাসান</strong></div>
+              <div><span class="text-slate-500">মাতার নাম (Mother):</span> <strong class="block text-sm text-slate-800">নাসিমা আক্তার</strong></div>
+              <div><span class="text-slate-500">শ্রেণি, শাখা ও বিভাগ:</span> <strong class="block text-sm text-slate-800">১০ম (ক শাখা) · বিজ্ঞান</strong></div>
+              <div><span class="text-slate-500">শ্রেণি রোল ও রেজি.:</span> <strong class="block text-sm text-[#0055c8]">রোল ০১ · Reg: 2026140928</strong></div>
+              <div><span class="text-slate-500">ফি পরিশোধের তথ্য:</span> <strong class="block text-sm text-emerald-700">৳ 9,500 Paid · TrxID: BK94821045</strong></div>
+              <div class="sm:col-span-2 lg:col-span-3 border-t border-slate-200 pt-2 flex flex-wrap justify-between gap-2">
+                <span>পরীক্ষার কেন্দ্র (Exam Center): <strong class="text-[#0b1f4b]">বনানী মডেল স্কুল মূল ভবন-২ · কক্ষ নং: ২০৪ (আসন: ১২)</strong></span>
+                <span class="text-slate-600">সেশন: <strong>২০২৫–২০২৬</strong></span>
+              </div>
+            </div>
+
+            <!-- Official Exam Schedule Table -->
+            <div class="relative z-10 mt-4 overflow-x-auto rounded-xl border border-slate-300">
+              <table class="w-full min-w-[560px] text-left text-xs">
+                <thead class="bg-[#0b1f4b] text-white">
+                  <tr>
+                    <th class="p-2.5 whitespace-nowrap">ক্রম</th>
+                    <th class="p-2.5 whitespace-nowrap">তারিখ ও বার</th>
+                    <th class="p-2.5">বিষয় ও কোড (Subject &amp; Code)</th>
+                    <th class="p-2.5 whitespace-nowrap">সময়</th>
+                    <th class="p-2.5 whitespace-nowrap">কক্ষ ও আসন</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white text-slate-800">
+                  <tr><td class="p-2.5 font-bold">০১</td><td class="p-2.5 whitespace-nowrap">০১ সেপ্টেম্বর ২০২৬ (রবিবার)</td><td class="p-2.5 font-semibold">বাংলা ১ম পত্র (১০১)</td><td class="p-2.5 whitespace-nowrap">১০:০০ AM – ০১:০০ PM</td><td class="p-2.5 whitespace-nowrap">২০৪ · আসন ১২</td></tr>
+                  <tr class="bg-slate-50/70"><td class="p-2.5 font-bold">০২</td><td class="p-2.5 whitespace-nowrap">০৩ সেপ্টেম্বর ২০২৬ (মঙ্গলবার)</td><td class="p-2.5 font-semibold">ইংরেজি ১ম পত্র (১০৭)</td><td class="p-2.5 whitespace-nowrap">১০:০০ AM – ০১:০০ PM</td><td class="p-2.5 whitespace-nowrap">২০৪ · আসন ১২</td></tr>
+                  <tr><td class="p-2.5 font-bold">০৩</td><td class="p-2.5 whitespace-nowrap">০৬ সেপ্টেম্বর ২০২৬ (শুক্রবার)</td><td class="p-2.5 font-semibold">উচ্চতর গণিত (১২৬)</td><td class="p-2.5 whitespace-nowrap">১০:০০ AM – ০১:০০ PM</td><td class="p-2.5 whitespace-nowrap">২০৪ · আসন ১২</td></tr>
+                  <tr class="bg-slate-50/70"><td class="p-2.5 font-bold">০৪</td><td class="p-2.5 whitespace-nowrap">০৮ সেপ্টেম্বর ২০২৬ (রবিবার)</td><td class="p-2.5 font-semibold">পদার্থবিজ্ঞান (১৩৬)</td><td class="p-2.5 whitespace-nowrap">১০:০০ AM – ০১:০০ PM</td><td class="p-2.5 whitespace-nowrap">২০৪ · আসন ১২</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- QR Verification + Official Digital Seal & Signatures -->
+            <div class="relative z-10 mt-5 flex flex-wrap items-end justify-between gap-5 border-t border-slate-200 pt-4">
+              <div class="flex items-center gap-3">
+                <!-- Crisp Deterministic Vector QR Matrix -->
+                <div class="h-16 w-16 shrink-0 rounded-lg border border-slate-300 bg-white p-1.5 shadow-sm">
+                  <svg viewBox="0 0 29 29" class="h-full w-full text-[#0b1f4b]" shape-rendering="crispEdges" aria-label="Verification QR Code">
+                    <path fill="currentColor" d="M0 0h7v7H0zm1 1v5h5V1zm1 1h3v3H2zm20-2h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 22h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zm7-22h2v2H9zm4 0h3v1h-3zm4 1h2v3h-2zm-8 3h4v2H9zm6 1h3v2h-3zm-5 3h2v4h-2zm4 2h4v2h-4zm4-1h2v5h-2zm-15 2h2v3H2zm4 0h3v2H6zm12 1h5v2h-5zm7 0h3v4h-3zm-11 3h2v3h-2zm4 1h3v2h-3zm-12 2h4v2H8zm12 2h3v3h-3zm-7 2h5v2h-5zm7 2h4v3h-4zm-9 2h3v4h-3zm5 1h4v2h-4zm6 2h3v2h-3zm-11 2h2v2H9zm13 0h2v3h-2z"/>
+                  </svg>
+                </div>
+                <div class="text-[11px] leading-snug text-slate-600">
+                  <div class="font-bold text-[#0b1f4b]">QR-Verified Digital Copy</div>
+                  <div>Token: <span class="font-mono font-semibold">LRN-8942-26</span></div>
+                  <div>Issued: ২৭ আগস্ট ২০২৬ · 02:35 PM</div>
+                </div>
+              </div>
+
+              <div class="flex items-end gap-6 sm:gap-8 text-center">
+                <div class="text-[11px]">
+                  <svg viewBox="0 0 110 34" class="mx-auto h-7 w-24 text-slate-700" fill="none" aria-hidden="true">
+                    <path d="M8 25c8-14 14-18 19-4 3 8 9-12 16-10 6 2 5 14 13 11 9-4 17-12 29-7 6 2 10 8 18 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <div class="border-t border-slate-400 pt-1 font-semibold text-slate-700">পরীক্ষা নিয়ন্ত্রক</div>
+                </div>
+                <div class="relative text-[11px]">
+                  <!-- Circular Institutional Stamp -->
+                  <svg viewBox="0 0 60 60" class="pointer-events-none absolute -top-5 -left-8 h-14 w-14 text-[#0055c8]/30" fill="none" aria-hidden="true">
+                    <circle cx="30" cy="30" r="24" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/>
+                    <circle cx="30" cy="30" r="17" stroke="currentColor" stroke-width="1.2"/>
+                    <text x="30" y="32" text-anchor="middle" font-size="6.5" font-weight="bold" fill="currentColor">VERIFIED</text>
+                  </svg>
+                  <svg viewBox="0 0 120 34" class="relative z-10 mx-auto h-7 w-28 text-[#0b1f4b]" fill="none" aria-hidden="true">
+                    <path d="M12 24c10-18 20-18 22-3 1 9 11-16 19-12 7 3 4 16 16 10 10-5 21-10 36-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <div class="border-t border-slate-500 pt-1 font-bold text-[#0b1f4b]">অধ্যক্ষের ডিজিটাল স্বাক্ষর</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hall Instructions -->
+            <div class="relative z-10 mt-4 rounded-lg bg-slate-100 px-3.5 py-2 text-[10px] sm:text-[11px] text-slate-600 flex flex-wrap gap-x-5 gap-y-1">
+              <span><strong>নির্দেশনা:</strong> ১. পরীক্ষা শুরুর ৩০ মিনিট পূর্বে কক্ষে প্রবেশ করতে হবে।</span>
+              <span>২. প্রবেশপত্রের QR কোড গেটে ও কক্ষে স্ক্যানযোগ্য।</span>
+              <span>৩. উত্তরপত্রে রোল ও রেজিস্ট্রেশন নম্বর স্পষ্টভাবে লিখতে হবে।</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('data-lang', 'en');
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+      const ROLE_VIEWS = {
+        principal: {
+          url: 'portal.learnerp.bd / principal / dashboard',
+          title: 'Super Admin / Principal Dashboard',
+          user: 'Smart Digital Campus ERP · EIIN: 112233 · super_admin',
+          kpis: [
+            { l: 'Today Collection', v: '৳ 45,200', s: '100% Gateway Sync' },
+            { l: 'Monthly Collection', v: '৳ 4,21,895', s: '89.4% of Target' },
+            { l: 'Annual Collection', v: '৳ 48,75,694', s: 'FY 2026 Total' },
+            { l: 'Total Students', v: '2,108', s: 'Boys: 1,240 | Girls: 868' },
+            { l: 'Teachers & Staff', v: '52', s: 'Teachers: 38 | Staff: 14' },
+            { l: 'SMS Balance', v: '12,450', s: '+ 8,200 Masking SMS' },
+            { l: 'Sections & Shifts', v: '34 / 2', s: 'Morning & Day Shift' },
+            { l: 'Permissions', v: '8 Full', s: 'All Dashboards & Exports' }
+          ],
+          tableTitle: 'Recent Online Fee Receipts (Real Time)',
+          cols: ['Trx ID', 'Student', 'Channel', 'Amount', 'Status'],
+          rows: [
+            ['BK94821045', 'Tahmid Hasan (10-A)', 'bKash', '৳ 9,500', 'Admit Unlocked'],
+            ['SPG-26-4910', 'Sadia Akter (9-B)', 'Sonali SPG', '৳ 4,200', 'Reconciled'],
+            ['NG71820412', 'Nafis Chowdhury (11-Sci)', 'Nagad', '৳ 5,500', 'Admit Unlocked'],
+            ['PST-882019', 'Farhana Yasmin (8-A)', 'PayStation', '৳ 3,800', 'Receipt Sent']
+          ],
+          barsLabel: '6-Month Collection Trend (BDT)',
+          bars: [
+            { m: 'Mar', p: 62 }, { m: 'Apr', p: 74 }, { m: 'May', p: 68 },
+            { m: 'Jun', p: 84 }, { m: 'Jul', p: 90 }, { m: 'Aug', p: 96 }
+          ],
+          feed: [
+            '✅ Fee Paid — Tahmid Hasan (10-A) · ৳9,500 (bKash) · Admit Card Unlocked',
+            '👤 Attendance — Sadia Akter (9-B) · Face Scan · Guardian SMS Sent',
+            '⚠️ Due Reminder — Md. Rafi (8-C) · Automated SMS Reminder Sent'
+          ]
+        },
+        teacher: {
+          url: 'portal.learnerp.bd / faculty / marks-register',
+          title: 'Teacher Panel (Faculty Portal)',
+          user: 'Md. Rofiqul Islam (M.Sc, B.Ed) · ID: TCH-2026-42',
+          kpis: [
+            { l: 'Classes Today', v: '5 Classes', s: '3 Completed' },
+            { l: 'Class Attendance', v: '96.2%', s: '48 / 50 Present' },
+            { l: 'Marks Entry', v: '92%', s: '2nd Term Exam' },
+            { l: 'Average GPA', v: '4.45', s: '+0.15 Improved' }
+          ],
+          tableTitle: 'Class 10-A Higher Math — Live Marks & Attendance',
+          cols: ['Roll', 'Student Name', 'Attend.', 'Marks', 'Grade'],
+          rows: [
+            ['01', 'Tahmid Hasan', '98.5%', '94 / 100', 'A+ (5.00)'],
+            ['02', 'Mahmudul Karim', '96.0%', '87 / 100', 'A+ (5.00)'],
+            ['03', 'Nusrat Jahan', '94.5%', '79 / 100', 'A (4.00)'],
+            ['04', 'Tanvir Ahmed', '91.0%', '72 / 100', 'A (4.00)']
+          ],
+          barsLabel: 'Subject Attendance This Week (%)',
+          bars: [
+            { m: 'Sun', p: 94 }, { m: 'Mon', p: 96 }, { m: 'Tue', p: 92 },
+            { m: 'Wed', p: 98 }, { m: 'Thu', p: 96 }, { m: 'Avg', p: 95 }
+          ],
+          feed: [
+            '📝 Marks Entry Completed — 10-A Higher Math posted to portal',
+            '📩 Homework Notice — Chapter 4 Geometry worksheet sent to students',
+            '👤 Attendance Verified — Digital register synced automatically'
+          ]
+        },
+        student: {
+          url: 'portal.learnerp.bd / student / std-2026-8942',
+          title: 'Student & Guardian Portal',
+          user: 'Tahmid Hasan · Class 10-A · Roll: 01 · #STD-2026-8942',
+          kpis: [
+            { l: 'My Attendance', v: '98.5%', s: 'Gold Star Badge' },
+            { l: 'Assignments', v: '12 / 12', s: 'All Submitted' },
+            { l: 'Exam Seat', v: 'Room 204', s: 'Seat No: 12' },
+            { l: 'Admit Card', v: 'Unlocked', s: 'QR-Verified & Ready' }
+          ],
+          tableTitle: 'Fee Payment & Exam Eligibility Ledger',
+          cols: ['Date', 'Particular', 'Channel', 'Amount', 'Status'],
+          rows: [
+            ['27 Aug 2026', 'Half-Yearly Exam Fee', 'bKash', '৳ 3,000', 'Paid · Verified'],
+            ['27 Aug 2026', 'Tuition Fee (Aug)', 'bKash', '৳ 4,500', 'Paid · Verified'],
+            ['27 Aug 2026', 'Digital Lab & ICT', 'bKash', '৳ 2,000', 'Paid · Verified'],
+            ['01 Sep 2026', 'Half-Yearly Exam Admit', 'Auto-Issue', 'QR Token', 'Unlocked']
+          ],
+          barsLabel: 'Subject Marks Progression',
+          bars: [
+            { m: 'Ban', p: 86 }, { m: 'Eng', p: 88 }, { m: 'Mat', p: 94 },
+            { m: 'Phy', p: 91 }, { m: 'Che', p: 89 }, { m: 'ICT', p: 96 }
+          ],
+          feed: [
+            '🎓 Digital Admit Card — Half-Yearly Exam 2026 ready for download',
+            '📅 Exam Routine — 01 Sep Bangla 1st Paper at 10:00 AM',
+            '📚 e-Library Access — Higher Math reference unlocked'
+          ]
+        },
+        accounts: {
+          url: 'portal.learnerp.bd / accounts / policy-2026-ledger',
+          title: 'Accounts & Finance Department',
+          user: 'Accounts & Finance Dept · FIN-EDU-2026 · Policy 2026 Compliant',
+          kpis: [
+            { l: 'Gateway Sync', v: '99.9%', s: 'SPG · bKash · Nagad' },
+            { l: 'Audit Status', v: 'Compliant', s: 'e-Cash Book & Vouchers' },
+            { l: 'Bank Reconciliation', v: 'Automated', s: 'Section 6 Ready' },
+            { l: 'Annual Budget', v: 'Annexure ক/খ', s: 'Sub-committee Reports' }
+          ],
+          tableTitle: 'Policy 2026 Digital Voucher & Bank Register',
+          cols: ['Voucher', 'Head (Annexure)', 'Bank / SPG', 'Amount', 'Audit'],
+          rows: [
+            ['VCH-2026-418', 'Student Tuition (Sec 5-ক)', 'Sonali SPG', '৳ 1,85,400', 'Approved'],
+            ['VCH-2026-417', 'Lab Maintenance (Sec 6)', 'Bank Cheque', '৳ 24,500', 'Reconciled'],
+            ['VCH-2026-416', 'Imprest Petty Cash (6-গ)', 'e-Cash Book', '৳ 12,000', 'Approved'],
+            ['VCH-2026-415', 'Exam Fund Settlement', 'PayStation', '৳ 96,200', 'Reconciled']
+          ],
+          barsLabel: 'Channel Split Volume (%)',
+          bars: [
+            { m: 'SPG', p: 92 }, { m: 'bKash', p: 84 }, { m: 'Nagad', p: 66 },
+            { m: 'Card', p: 48 }, { m: 'Rocket', p: 40 }, { m: 'Desk', p: 28 }
+          ],
+          feed: [
+            '💳 Auto Reconciliation — TrxID BK94821045 posted to Central Ledger',
+            '🧾 Sequential Voucher — Digital voucher #VCH-2026-418 generated',
+            '📊 Sub-committee Report — Monthly income/expenditure exported'
+          ]
+        }
+      };
+
+      function renderRole(roleKey) {
+        const d = ROLE_VIEWS[roleKey] || ROLE_VIEWS.principal;
+        const host = $('#roleDashboardView');
+        if (!host) return;
+        host.innerHTML = `
+          <!-- App Window Chrome Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="hidden sm:flex gap-1.5 shrink-0">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-mono text-[var(--muted)] truncate">${d.url}</div>
+                <h3 class="text-lg font-bold text-[var(--txt)]">${d.title}</h3>
+                <p class="text-xs text-[var(--muted)]">${d.user}</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--grn)]/10 px-3 py-1 text-xs font-bold text-[var(--grn)] shrink-0">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--grn)] animate-pulse"></span> Live Sync Active
+            </span>
+          </div>
+
+          <!-- KPI Tiles -->
+          <div class="mt-5 grid gap-3 grid-cols-2 lg:grid-cols-4">
+            ${d.kpis.map((k) => `
+              <div class="chip rounded-xl p-3.5 sm:p-4">
+                <div class="text-[11px] font-medium text-[var(--muted)]">${k.l}</div>
+                <div class="mt-1 text-lg sm:text-xl font-extrabold text-[var(--ac)]">${k.v}</div>
+                <div class="mt-0.5 text-[11px] text-[var(--muted)]">${k.s}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Split Live Table + Analytics & Feed -->
+          <div class="mt-5 grid gap-5 lg:grid-cols-[1.25fr_0.9fr]">
+            <div class="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--bg)] overflow-hidden">
+              <div class="border-b border-[var(--line)] bg-[var(--glass)] px-4 py-2.5 flex items-center justify-between gap-2">
+                <span class="min-w-0 truncate text-xs font-bold text-[var(--txt)]">${d.tableTitle}</span>
+                <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-[var(--ac)]">Live Ledger</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[460px] text-left text-xs">
+                  <thead class="border-b border-[var(--line)] bg-[var(--card)] text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                    <tr>${d.cols.map((c) => `<th class="px-3.5 py-2.5 whitespace-nowrap">${c}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--line)] bg-[var(--card)]">
+                    ${d.rows.map((r) => `
+                      <tr class="hover:bg-[var(--glass)]/70 transition-colors">
+                        <td class="px-3.5 py-2.5 font-mono font-semibold text-[var(--ac)] whitespace-nowrap">${r[0]}</td>
+                        <td class="px-3.5 py-2.5 font-semibold text-[var(--txt)] whitespace-nowrap">${r[1]}</td>
+                        <td class="px-3.5 py-2.5 text-[var(--muted)] whitespace-nowrap">${r[2]}</td>
+                        <td class="px-3.5 py-2.5 font-bold text-[var(--txt)] whitespace-nowrap">${r[3]}</td>
+                        <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="rounded-full bg-[var(--grn)]/12 px-2 py-0.5 text-[10px] font-bold text-[var(--grn)]">${r[4]}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="min-w-0 flex flex-col gap-4">
+              <!-- Compact Visual Chart -->
+              <div class="rounded-xl border border-[var(--line)] bg-[var(--glass)] p-4">
+                <div class="flex items-center justify-between text-xs font-bold text-[var(--txt)] mb-3">
+                  <span>${d.barsLabel}</span>
+                  <span class="text-[11px] font-semibold text-[var(--grn)]">Real-Time</span>
+                </div>
+                <div class="grid grid-cols-6 gap-2 items-end h-24 pt-2">
+                  ${d.bars.map((b) => `
+                    <div class="flex flex-col items-center justify-end h-full gap-1">
+                      <div class="w-full rounded-t-md bg-gradient-to-t from-[var(--ac2)] to-[#38bdf8] transition-all duration-500" style="height:${b.p}%"></div>
+                      <span class="text-[10px] font-semibold text-[var(--muted)]">${b.m}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Activity Stream -->
+              <div class="rounded-xl border border-[var(--line)] bg-[var(--glass)] p-4 flex-1">
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">Live Activity Stream</div>
+                <ul class="space-y-2 text-xs text-[var(--txt)]">
+                  ${d.feed.map((f) => `<li class="rounded-lg bg-[var(--card)] border border-[var(--line)] px-3 py-2">${f}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      $$('[data-role-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.roleTab;
+          $$('[data-role-tab]').forEach((b) => {
+            const active = b.dataset.roleTab === key;
+            b.className = active
+              ? 'rounded-full bg-[var(--ac2)] px-4 py-1.5 text-xs font-semibold text-white'
+              : 'rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-semibold text-[var(--txt)]';
+          });
+          renderRole(key);
+        });
+      });
+      renderRole('principal');
+
+      // Mobile menu drawer
+      const mobileBtn = $('#mobileMenuBtn');
+      const mobileMenu = $('#mobileMenu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const hidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!hidden));
+        });
+        $$('a', mobileMenu).forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Theme & Lang toggles
+      $$('.theme-toggle').forEach((btn) => btn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        try { localStorage.setItem('ssb-theme', next); } catch (_) {}
+      }));
+
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const bar = $('#scrollProgress');
+        if (bar && h > 0) bar.style.width = `${Math.min(100, (window.scrollY / h) * 100)}%`;
+      }, { passive: true });
+
+      const INSTITUTIONS_LIST = [
+        {
+          bn: 'ভিক্টোরিয়া জুবিলি সরকারি উচ্চ বিদ্যালয়, চুয়াডাঙ্গা',
+          en: 'Victoria Jubilee Govt. High School',
+          meta: 'Chuadanga · Est. 1880 · EIIN 115349',
+          domain: 'vjghs.edu.bd',
+          url: 'https://vjghs.edu.bd/',
+          logo: './assets/img/learnerp/inst/vjghs.png',
+          badge: 'LearnER ERP',
+          tags: ['school', 'govt', 'learner']
+        },
+        {
+          bn: 'কেসি কলেজ, ঝিনাইদহ (সরকারি কেশব চন্দ্র কলেজ)',
+          en: 'Govt. Keshab Chandra College',
+          meta: 'Jhenaidah · Est. 1960 · Govt. College',
+          domain: 'kccollege.edu.bd',
+          url: 'https://www.kccollege.edu.bd/',
+          logo: './assets/img/learnerp/inst/kcc.jpeg',
+          badge: 'LearnER ERP',
+          tags: ['college', 'govt', 'learner']
+        },
+        {
+          bn: 'চুয়াডাঙ্গা কালেক্টরেট স্কুল এন্ড কলেজ',
+          en: 'Chuadanga Collectorate School & College',
+          meta: 'Chuadanga · EIIN 138373',
+          domain: 'ccscchuadanga.edu.bd',
+          url: 'https://www.ccscchuadanga.edu.bd/',
+          logo: './assets/img/learnerp/inst/ccsc.png',
+          badge: 'LearnER ERP',
+          tags: ['school', 'college', 'learner']
+        },
+        {
+          bn: 'চুয়াডাঙ্গা পৌর ডিগ্রি কলেজ, চুয়াডাঙ্গা',
+          en: 'Chuadanga Poura Degree College',
+          meta: 'Chuadanga · Est. 1983 · EIIN 115382',
+          domain: 'cpdc.edu.bd',
+          url: 'https://cpdc.edu.bd/',
+          logo: './assets/img/learnerp/inst/cpdc.jpg',
+          badge: 'LearnER ERP',
+          tags: ['college', 'learner']
+        },
+        {
+          bn: 'গোকুলখালী মাধ্যমিক বিদ্যালয়',
+          en: 'Gokulkhali Secondary School',
+          meta: 'Alamdanga, Chuadanga · Est. 1947 · EIIN 115266',
+          domain: 'gkh115266.edu.bd',
+          url: 'https://www.gkh115266.edu.bd/',
+          logo: './assets/img/learnerp/inst/gkh.jpg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'টিকারি বাজার মাধ্যমিক বিদ্যালয়',
+          en: 'Tikary Bazar Secondary School',
+          meta: 'Jhenaidah Sadar · EIIN 116486',
+          domain: 'tbss.edu.bd',
+          url: 'https://www.tbss.edu.bd/',
+          logo: './assets/img/learnerp/inst/tbss.jpg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'ইনসাইট ইন্টারন্যাশনাল একাডেমী',
+          en: 'Insight International Academy',
+          meta: 'Karpasdanga, Chuadanga · Smart Campus',
+          domain: 'iia.edu.bd',
+          url: 'https://iia.edu.bd/',
+          logo: './assets/img/learnerp/inst/iia.png',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'আহসানুল্লাহ কলেজ',
+          en: 'Ahsanullah College',
+          meta: 'Khulna · EIIN 117427',
+          domain: 'ahsanullahcollege.edu.bd',
+          url: 'https://ahsanullahcollege.edu.bd/',
+          logo: './assets/img/learnerp/inst/ahsanullah.png',
+          badge: 'LearnER ERP',
+          tags: ['college', 'learner']
+        },
+        {
+          bn: 'মনোহরদী সরকারি পাইলট মডেল উচ্চ বিদ্যালয়',
+          en: 'Monohardi Government Pilot Model High School',
+          meta: 'Monohardi, Narsingdi · EIIN 112584',
+          domain: 'monohordi.smartschoolbd.app',
+          url: 'https://monohordi.smartschoolbd.app/',
+          logo: './assets/img/learnerp/inst/monohordi.jpeg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'govt', 'learner']
+        },
+        {
+          bn: 'চন্দনবাড়ী সেকান্দর আলী পাইলট বালিকা উচ্চ বিদ্যালয়',
+          en: 'Chandanbari Sekandar Ali Pilot Girls’ High School',
+          meta: 'Monohardi, Narsingdi · EIIN 112586',
+          domain: 'csapghs.edu.bd',
+          url: 'https://csapghs.edu.bd/',
+          logo: './assets/img/learnerp/inst/csapghs.jpeg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'গাংনী পাইলট স্কুল এন্ড কলেজ',
+          en: 'Gangni Pilot (Model) School & College',
+          meta: 'Gangni, Meherpur · EIIN 118210',
+          domain: 'gpmsc.edu.bd',
+          url: 'https://www.gpmsc.edu.bd/',
+          logo: './assets/img/learnerp/inst/gpmsc.png',
+          badge: 'Model School',
+          tags: ['school', 'college']
+        },
+        {
+          bn: 'জীবননগর আদর্শ সরকারি মহিলা কলেজ',
+          en: 'Jibannagar Govt. Adarsha Mohila Degree College',
+          meta: 'Jibannagar, Chuadanga · EIIN 115462',
+          domain: 'jgamdc.edu.bd',
+          url: 'https://www.jgamdc.edu.bd/',
+          logo: './assets/img/learnerp/inst/jgamdc.jpg',
+          badge: 'LearnER ERP',
+          tags: ['college', 'govt', 'learner']
+        },
+        {
+          bn: 'জীবননগর ডিগ্রী কলেজ',
+          en: 'Jibannagar Degree College',
+          meta: 'Jibannagar, Chuadanga · EIIN 115461',
+          domain: 'payment.jibannagardegreecollege.com',
+          url: 'https://payment.jibannagardegreecollege.com/',
+          logo: './assets/img/learnerp/inst/jdc.png',
+          badge: 'LearnER ERP',
+          tags: ['college', 'learner']
+        },
+        {
+          bn: 'কেরু উচ্চ বিদ্যালয়',
+          en: "Carew's High School, Darshana",
+          meta: 'Darshana, Chuadanga · Est. 1947 · EIIN 115388',
+          domain: 'carewshighschool.edu.bd',
+          url: 'https://carewshighschool.edu.bd/',
+          logo: './assets/img/learnerp/inst/carews.jpg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'শাপলা কলি আদর্শ মাধ্যমিক বিদ্যালয়',
+          en: 'Shaplakoli Adarsha Secondary School',
+          meta: 'Jibannagar, Chuadanga · EIIN 115435',
+          domain: 'skass.eduman.com.bd',
+          url: 'https://www.skass.eduman.com.bd/',
+          logo: './assets/img/learnerp/inst/skass.png',
+          badge: 'Secondary School',
+          tags: ['school']
+        },
+        {
+          bn: 'বালুয়াকান্দি উচ্চ বিদ্যালয়',
+          en: 'Baluakandi High School',
+          meta: 'Raipura, Narsingdi · Est. 1906 · EIIN 112769',
+          domain: 'baluakandischool.edu.bd',
+          url: 'https://baluakandischool.edu.bd/',
+          logo: './assets/img/learnerp/inst/baluakandischool.jpg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'ছোটদাদপুর দাখিল মাদ্রাসা',
+          en: 'Chhoto Dadpur Dakhil Madrasah',
+          meta: 'Gomastapur, Chapainawabganj · Est. 1995 · EIIN 124411',
+          domain: 'chdm.edu.bd',
+          url: 'https://chdm.edu.bd/',
+          logo: './assets/img/learnerp/inst/chdm.png',
+          badge: 'LearnER ERP',
+          tags: ['madrasa', 'learner']
+        },
+        {
+          bn: 'ধানখোলা মাধ্যমিক বিদ্যালয়',
+          en: 'Dhankhola Secondary School',
+          meta: 'Gangni, Meherpur · Est. 1967 · EIIN 118229',
+          domain: 'dhsg.edu.bd',
+          url: 'https://dhsg.edu.bd/',
+          logo: './assets/img/learnerp/inst/dhsg.png',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'কানাইডাঙ্গা মাধ্যমিক বিদ্যালয়',
+          en: 'Kanaidanga Secondary School',
+          meta: 'Damurhuda, Chuadanga · Est. 1995 · EIIN 115408',
+          domain: 'kanaidangass.edu.bd',
+          url: 'https://kanaidangass.edu.bd/',
+          logo: './assets/img/learnerp/inst/kanaidangass.png',
+          badge: 'Web Portal',
+          tags: ['school']
+        },
+        {
+          bn: 'মোক্তারপুর মাধ্যমিক বালিকা বিদ্যালয়',
+          en: "Mokterpur Secondary Girls' School",
+          meta: 'Damurhuda, Chuadanga · Est. 2004 · EIIN 130578',
+          domain: 'mokterpursgs.edu.bd',
+          url: 'https://mokterpursgs.edu.bd/',
+          logo: './assets/img/learnerp/inst/mokterpursgs.jpg',
+          badge: 'Web Portal',
+          tags: ['school']
+        },
+        {
+          bn: 'মেহেরপুর মাধ্যমিক বালিকা বিদ্যালয় ও কলেজ',
+          en: "Meherpur Secondary Girls' School & College",
+          meta: 'Meherpur · Est. 1970 · EIIN 118341',
+          domain: 'msghsac.edu.bd',
+          url: 'https://msghsac.edu.bd/',
+          logo: './assets/img/learnerp/inst/msghsac.png',
+          badge: 'LearnER ERP',
+          tags: ['school', 'college', 'learner']
+        },
+        {
+          bn: 'নতিপোতা মাধ্যমিক বিদ্যালয়',
+          en: 'Natipota Secondary School',
+          meta: 'Damurhuda, Chuadanga · Est. 1942 · EIIN 115394',
+          domain: 'natipotass.edu.bd',
+          url: 'https://natipotass.edu.bd/',
+          logo: './assets/img/learnerp/inst/natipotass.jpg',
+          badge: 'Web Portal',
+          tags: ['school']
+        },
+        {
+          bn: 'নেজামপুর উচ্চ বিদ্যালয়',
+          en: 'Nezampur High School',
+          meta: 'Nachole, Chapainawabganj · EIIN 124445',
+          domain: 'nhsn.edu.bd',
+          url: 'https://nhsn.edu.bd/',
+          logo: './assets/img/learnerp/inst/nhsn.jpg',
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'তালসারি মাধ্যমিক বিদ্যালয়',
+          en: 'Talshari Secondary School',
+          meta: 'Damurhuda, Chuadanga · Est. 2001 · EIIN 115413',
+          domain: 'tss115413.edu.bd',
+          url: 'https://tss115413.edu.bd/',
+          logo: './assets/img/learnerp/inst/tss115413.png',
+          badge: 'Web Portal',
+          tags: ['school']
+        },
+        {
+          bn: 'ভাতসা উচ্চ বিদ্যালয়',
+          en: 'Bhatsha High School',
+          meta: 'Nachole, Chapainawabganj · EIIN 124437',
+          domain: 'bhatshahighschool.edu.bd',
+          url: 'https://bhatshahighschool.edu.bd/',
+          logo: null,
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'মাধবপুর উচ্চ বিদ্যালয়',
+          en: 'Madhobpur High School',
+          meta: 'Nachole, Chapainawabganj · EIIN 124426',
+          domain: 'madhobpurhs.edu.bd',
+          url: 'https://madhobpurhs.edu.bd/',
+          logo: null,
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'রাজবাড়ী উচ্চ বিদ্যালয়',
+          en: 'Rajbari High School',
+          meta: 'Nachole, Chapainawabganj · EIIN 124441',
+          domain: 'rhsn.edu.bd',
+          url: 'https://rhsn.edu.bd/',
+          logo: null,
+          badge: 'LearnER ERP',
+          tags: ['school', 'learner']
+        },
+        {
+          bn: 'বাঙ্গাবাড়ী দাখিল মাদ্রাসা',
+          en: 'Bangabari Dakhil Madrasah',
+          meta: 'Gomastapur, Chapainawabganj · EIIN 124403',
+          domain: 'bmd.edu.bd',
+          url: 'https://bmd.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['madrasa']
+        },
+        {
+          bn: 'ললিতনগর হাই সেকেন্ডারি স্কুল এন্ড কলেজ',
+          en: 'Lalitnagar High Secondary School & College',
+          meta: 'Chuadanga / Kushtia · EIIN 126765',
+          domain: 'lalitnagarsc.edu.bd',
+          url: 'https://lalitnagarsc.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['school', 'college']
+        },
+        {
+          bn: 'মাক্তাপুর উচ্চ বিদ্যালয়',
+          en: 'Maktapur High School',
+          meta: 'Nachole, Chapainawabganj · EIIN 124448',
+          domain: 'mrhs.edu.bd',
+          url: 'https://mrhs.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['school']
+        },
+        {
+          bn: 'মহাজনপুর মাধ্যমিক বিদ্যালয়',
+          en: 'Mahajanpur Secondary School',
+          meta: 'Mujibnagar, Meherpur · EIIN 118272',
+          domain: 'mshs.edu.bd',
+          url: 'https://mshs.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['school']
+        },
+        {
+          bn: 'নাচোল মহিলা কলেজ',
+          en: "Nachole Women's College",
+          meta: 'Nachole, Chapainawabganj · EIIN 124486',
+          domain: 'nacholewomenscollege.edu.bd',
+          url: 'https://nacholewomenscollege.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['college']
+        },
+        {
+          bn: 'সবদলপুর দারুস সালাম দাখিল মাদ্রাসা',
+          en: 'Sabdalpur Darus Salam Dakhil Madrasah',
+          meta: 'Chapainawabganj · EIIN 124477',
+          domain: 'sdsdm.edu.bd',
+          url: 'https://sdsdm.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['madrasa']
+        },
+        {
+          bn: 'ভেরেন্ডী উচ্চ বিদ্যালয়',
+          en: 'Verendi High School',
+          meta: 'Nachole, Chapainawabganj · EIIN 124432',
+          domain: 'verendihs.edu.bd',
+          url: 'https://verendihs.edu.bd/',
+          logo: null,
+          badge: 'Web Portal',
+          tags: ['school']
+        }
+      ];
+
+      let activeInstFilter = 'all';
+      let instQuery = '';
+
+      function renderInstitutions() {
+        const grid = $('#institutionsGrid');
+        const empty = $('#institutionsEmpty');
+        if (!grid) return;
+
+        const q = instQuery.trim().toLowerCase();
+        const list = INSTITUTIONS_LIST.filter((item) => {
+          const matchCat = activeInstFilter === 'all' || item.tags.includes(activeInstFilter);
+          const matchQ = !q || `${item.bn} ${item.en} ${item.meta} ${item.domain}`.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+
+        grid.innerHTML = list.map((item, idx) => {
+          const crestMarkup = item.logo
+            ? `<img src="${item.logo}" alt="${item.bn}" loading="lazy" class="h-full w-full object-contain">`
+            : `<svg viewBox="0 0 48 48" class="h-9 w-9 text-[#0b1f4b]" fill="none" aria-hidden="true"><path d="M24 5L40 11v13c0 11-7 18-16 21C15 42 8 35 8 24V11L24 5z" fill="#0055c8" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/><path d="M17 20h14v9c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5v-9z" stroke="#0055c8" stroke-width="1.8"/><path d="M24 22v8M20 26h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+          const isLearner = item.tags.includes('learner');
+          const badgeClass = isLearner
+            ? 'bg-[var(--ac)]/12 text-[var(--ac)] border border-[var(--ac)]/20'
+            : 'bg-[var(--glass)] text-[var(--muted)] border border-[var(--line)]';
+          const delayMs = Math.min(idx * 30, 450);
+
+          return `
+            <article class="glass inst-card-fx group relative flex h-full flex-col rounded-2xl p-4 sm:p-5" style="animation-delay:${delayMs}ms">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="inst-crest-ring grid h-14 w-14 sm:h-16 sm:w-16 shrink-0 place-items-center rounded-2xl border border-[var(--line)] bg-white p-1.5 shadow-sm">
+                    ${crestMarkup}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span class="inline-flex items-center gap-1 rounded-full bg-[var(--grn)]/12 px-2 py-0.5 text-[10px] font-bold text-[var(--grn)]">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[var(--grn)] animate-pulse"></span>Live
+                      </span>
+                      <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${badgeClass}">${item.badge}</span>
+                    </div>
+                    <h3 class="text-sm sm:text-[15px] font-extrabold text-[var(--txt)] leading-snug group-hover:text-[var(--ac)] transition-colors">
+                      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:underline">${item.bn}</a>
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <div class="text-xs font-semibold text-[var(--txt)]/85 truncate">${item.en}</div>
+                <div class="mt-0.5 text-[11px] text-[var(--muted)] truncate">${item.meta}</div>
+              </div>
+
+              <div class="mt-auto pt-3.5">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--glass)] px-3 py-2 text-xs font-bold text-[var(--ac)] group-hover:border-transparent group-hover:bg-gradient-to-r group-hover:from-[#0055c8] group-hover:to-[#00a870] group-hover:text-white transition-all duration-300">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span class="truncate font-mono text-[11px]">${item.domain}</span>
+                  </span>
+                  <span class="shrink-0 text-[11px] transition-transform duration-300 group-hover:translate-x-0.5">Visit ↗</span>
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      $$('[data-inst-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeInstFilter = btn.dataset.instFilter;
+          $$('[data-inst-filter]').forEach((b) => {
+            const active = b.dataset.instFilter === activeInstFilter;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'rounded-full bg-[var(--ac2)] px-4 py-1.5 text-xs font-semibold text-white transition'
+              : 'rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--ac)] hover:text-[var(--txt)] transition';
+          });
+          renderInstitutions();
+        });
+      });
+
+      const instSearchInput = $('#instSearch');
+      if (instSearchInput) {
+        instSearchInput.addEventListener('input', () => {
+          instQuery = instSearchInput.value || '';
+          renderInstitutions();
+        });
+      }
+      renderInstitutions();
+
+      const admitModal = $('#admitModal');
+      const openAdmit = $('#openAdmitPreview');
+      const openAdmitHero = $('#openAdmitFromHero');
+      const closeAdmit = $('#closeAdmitModal');
+      const printAdmit = $('#printAdmitBtn');
+      const showAdmitModal = () => { if (admitModal) admitModal.showModal(); };
+      if (openAdmit) openAdmit.addEventListener('click', showAdmitModal);
+      if (openAdmitHero) openAdmitHero.addEventListener('click', showAdmitModal);
+      if (closeAdmit && admitModal) closeAdmit.addEventListener('click', () => admitModal.close());
+      if (printAdmit) printAdmit.addEventListener('click', () => window.print());
+      if (admitModal) admitModal.addEventListener('click', (e) => { if (e.target === admitModal) admitModal.close(); });
+    })();
+  </script>
+</body>
+</html>
+
