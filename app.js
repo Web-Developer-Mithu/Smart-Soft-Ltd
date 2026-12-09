@@ -1490,7 +1490,6 @@
       photo: './assets/img/member-nahidur.jpg',
       bio: 'Md. Nahidur Rahman is the Chairman of Smart Soft Limited, providing strategic vision, corporate leadership, and governance to drive continuous innovation and institutional digital transformation.',
       email: 'nahid@smartsoft.bd',
-      phone: '+8801712308623',
       linkedin: '/' // placeholder on devsite -> auto-hidden
     },
     {
@@ -1505,8 +1504,6 @@
       bio: 'Hasan Mahmud is a technology entrepreneur and business development leader with over 13 years of experience in the IT and software industry. As Founder and Managing Director of Smart Soft Limited, he leads strategic business development, software architecture, and public-private digital partnerships nationwide. He is active in Bangladesh’s ICT ecosystem through BASIS and currently serves on its Standing Committee on Startups.',
       email: 'hasan@smartsoft.bd',
       secondaryEmail: 'hasan.smartsoft@gmail.com',
-      phone: '+8801725713675',
-      whatsapp: 'https://wa.me/8801725713675',
       linkedin: 'https://www.linkedin.com/in/hasanzohan/',
       facebook: 'https://facebook.com/mahmudzohan',
       tickerTags: [
@@ -1602,8 +1599,6 @@
       photo: './assets/img/member-kaosar.jpg',
       bio: 'Kaosar Ahmed serves as Director & Chief Business Officer (CBO) at Smart Soft Limited. An AI Engineer, Cybersecurity Expert, Startup Mentor, and Tech Business Consultant with 15+ years of executive experience, he has delivered 50+ enterprise, defense, telecom, and AI/IoT projects valued at over 80+ Crore BDT.',
       email: 'kaosar.ahmed.scm@gmail.com',
-      phone: '+8801738703571',
-      whatsapp: 'https://wa.me/8801738703571',
       expertise: ['AI Engineering', 'Cybersecurity & Purple Team', 'Tech Business Strategy', 'Startup & VC Advisory', 'IoT, Robotics & VR', 'Enterprise Transformation'],
       directorships: [
         { role: 'Director & CBO', org: 'Smart Soft Limited', period: 'Present' },
@@ -1628,8 +1623,6 @@
       photo: './assets/img/member-asib.jpg',
       bio: 'Asib Mollick Nayan serves as the Chief Executive Officer (CEO) and Director of Smart Soft Limited, driving executive leadership, strategic client operations, and institutional partnerships across Bangladesh.',
       email: 'asibmollick4@gmail.com',
-      phone: '+8801822064579',
-      whatsapp: 'https://wa.me/8801822064579',
       expertise: ['Executive Leadership', 'Client Strategy', 'Institutional Growth']
     },
     {
@@ -1640,8 +1633,6 @@
       photo: './assets/img/member-soykot.jpg',
       bio: 'Md. Shariful Islam (Soykot) leads engineering architecture, full-stack software development, cloud security, and system scalability as Chief Technology Officer (CTO) and Director of Smart Soft Limited.',
       email: 'sharifulislam.root@gmail.com',
-      phone: '+8801911208985',
-      whatsapp: 'https://wa.me/8801911208985',
       expertise: ['System Architecture', 'Full-Stack Engineering', 'Cloud Infrastructure']
     },
     {
@@ -1652,7 +1643,6 @@
       photo: './assets/img/member-muzahid.jpg',
       bio: 'S. M. Muzahid Al Munna is a Director at Smart Soft Limited, overseeing operational management, client relationships, and business execution across regional and institutional software deployments.',
       email: 'muzahid@smartsoft.bd',
-      phone: '+8801812405040',
       linkedin: '/' // placeholder on devsite -> auto-hidden
     },
     {
@@ -1663,8 +1653,6 @@
       photo: './assets/img/member-asadullah.jpg',
       bio: 'Muhammad Asadullah serves as a Director of Smart Soft Limited, contributing to corporate governance, regional expansion across Chuadanga & southwestern Bangladesh, and organizational operations.',
       email: 'asad.iuk86@gmail.com',
-      phone: '+8801711440501',
-      whatsapp: 'https://wa.me/8801711440501',
       expertise: ['Corporate Governance', 'Regional Expansion', 'Operations']
     }
   ];
@@ -1683,7 +1671,6 @@
 
   function getSocialLinks(m) {
     return [
-      isValidUrl(m.whatsapp) ? { key: 'whatsapp', label: 'WhatsApp', href: m.whatsapp } : null,
       isValidUrl(m.linkedin) ? { key: 'linkedin', label: 'LinkedIn', href: m.linkedin } : null,
       isValidUrl(m.facebook) ? { key: 'facebook', label: 'Facebook', href: m.facebook } : null
     ].filter(Boolean);
@@ -2016,11 +2003,9 @@
       : '';
 
     const heroActions = [
-      isValidUrl(m.whatsapp) ? `<a href="${m.whatsapp}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0b1f4b] shadow-sm hover:bg-white/90 transition"><span class="text-[#16a34a]">${MEMBER_ICONS.whatsapp}</span>WhatsApp</a>` : '',
       isValidUrl(m.linkedin) ? `<a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.linkedin}LinkedIn</a>` : '',
       isValidUrl(m.facebook) ? `<a href="${m.facebook}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.facebook}Facebook</a>` : '',
-      hasText(m.email) ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.email}${m.email}</a>` : '',
-      hasText(m.phone) ? `<a href="tel:${m.phone.replace(/[\s-]/g, '')}" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.phone}${m.phone}</a>` : ''
+      hasText(m.email) ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.email}${m.email}</a>` : ''
     ].filter(Boolean).join('');
 
     const aboutSection = (hasText(m.bio) || hasArray(m.stats))
