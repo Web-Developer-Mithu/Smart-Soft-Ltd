@@ -1597,6 +1597,7 @@
       designation: 'Director & CBO',
       companies: ['Smart Soft Limited'],
       photo: './assets/img/member-kaosar.jpg',
+      linkedin: 'https://www.linkedin.com/in/kaosarahmed',
       bio: 'Kaosar Ahmed serves as Director & Chief Business Officer (CBO) at Smart Soft Limited. An AI Engineer, Cybersecurity Expert, Startup Mentor, and Tech Business Consultant with 15+ years of executive experience, he has delivered 50+ enterprise, defense, telecom, and AI/IoT projects valued at over 80+ Crore BDT.',
       email: 'kaosar.ahmed.scm@gmail.com',
       expertise: ['AI Engineering', 'Cybersecurity & Purple Team', 'Tech Business Strategy', 'Startup & VC Advisory', 'IoT, Robotics & VR', 'Enterprise Transformation'],
@@ -1669,11 +1670,8 @@
     phone: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
   };
 
-  const getCompanyWpUrl = (m) => `https://wa.me/8801725713675?text=${encodeURIComponent(`Hello Smart Soft Limited, I would like to connect with ${m.name} (${m.designation}).`)}`;
-
   function getSocialLinks(m) {
     return [
-      { key: 'whatsapp', label: 'WhatsApp', href: getCompanyWpUrl(m) },
       isValidUrl(m.linkedin) ? { key: 'linkedin', label: 'LinkedIn', href: m.linkedin } : null,
       isValidUrl(m.facebook) ? { key: 'facebook', label: 'Facebook', href: m.facebook } : null
     ].filter(Boolean);
@@ -2006,7 +2004,6 @@
       : '';
 
     const heroActions = [
-      `<a href="${getCompanyWpUrl(m)}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0b1f4b] shadow-sm hover:bg-white/90 transition"><span class="text-[#16a34a]">${MEMBER_ICONS.whatsapp}</span>WhatsApp</a>`,
       isValidUrl(m.linkedin) ? `<a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.linkedin}LinkedIn</a>` : '',
       isValidUrl(m.facebook) ? `<a href="${m.facebook}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.facebook}Facebook</a>` : '',
       hasText(m.email) ? `<a href="mailto:${m.email}" class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/20 transition">${MEMBER_ICONS.email}${m.email}</a>` : ''
